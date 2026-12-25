@@ -1,0 +1,79 @@
+schema_version: "1.0"
+protocol_id: legalmind_phase07_final_evaluation_v1
+status: prepared_pending_local_preflight
+test_access: prohibited_until_explicit_final_bundle_command
+annotations:
+  status: candidate_pending
+  interpretation: test metrics use candidate references unless human decisions are documented
+  labels_sent_to_colab: false
+corpus:
+  dataset_version: 1.1.0-candidate
+  articles_total: 2150
+  eligible_articles: 1944
+  excluded_ocr_articles: 206
+  canonical_chunks: 1999
+retrieval:
+  parent_unit: parent_article_id
+  deduplicate_parent_articles: true
+  ks: [1, 3, 5, 10]
+  ndcg_ks: [3, 5, 10]
+  incomplete_judgments: unjudged_articles_are_not_claimed_to_be_irrelevant; report_annotated_set_metrics_with_this_limit
+  out_of_scope: report_separately; do_not_compute_recall_without_relevance_judgments
+  methods:
+    - {id: M1_BM25, type: bm25, k1: 1.5, b: 0.75}
+    - {id: M2_E5S, type: dense, model_id: intfloat/multilingual-e5-small, revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3, dimension: 384}
+    - {id: M3_E5B, type: dense, model_id: intfloat/multilingual-e5-base, revision: d128750597153bb5987e10b1c3493a34e5a4502a, dimension: 768}
+    - {id: M4_BGE, type: dense, model_id: BAAI/bge-m3, revision: 5617a9f61b028005a4858fdac845db406aefb181, dimension: 1024, selected_primary: true}
+    - {id: M5_RRF_E5S_k10, type: rrf, dense_method: M2_E5S, k: 10}
+    - {id: M5_RRF_E5S_k30, type: rrf, dense_method: M2_E5S, k: 30}
+    - {id: M5_RRF_E5S_k60, type: rrf, dense_method: M2_E5S, k: 60}
+    - {id: M6_RRF_E5B_k10, type: rrf, dense_method: M3_E5B, k: 10}
+    - {id: M6_RRF_E5B_k30, type: rrf, dense_method: M3_E5B, k: 30}
+    - {id: M6_RRF_E5B_k60, type: rrf, dense_method: M3_E5B, k: 60}
+    - {id: M7_RRF_BGE_k10, type: rrf, dense_method: M4_BGE, k: 10}
+    - {id: M7_RRF_BGE_k30, type: rrf, dense_method: M4_BGE, k: 30}
+    - {id: M7_RRF_BGE_k60, type: rrf, dense_method: M4_BGE, k: 60}
+  candidate_methods_not_in_this_frozen_inventory: [reranker_candidate, query_expansion_candidate, evidence_filter_candidate]
+  comparison_scope_note: >-
+    Le gel couvre les 13 méthodes déjà spécifiées et implémentées dans le
+    benchmark retrieval existant. Les candidats reranker, expansion et filtre
+    sont exclus de cette évaluation finale : ils ne disposent pas d'une
+    configuration reproductible et préenregistrée dans ce protocole.
+generation:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  precision: fp16
+  device: Colab_GPU
+  prompt_id: phase06b_rag_reference
+  prompt_revision: phase06b_notebook_09_RAG_SYSTEM
+  prompt_variant: P0
+  prompt_sha256: 46a288dffdcb0dd2f1bbfb60ac22045235c4f374d94aaed05bd6f3ec3bcfc778
+  prompt_sha256_scope: raw UTF-8 bytes of configs/legal_prompts.yaml (not a parsed YAML object)
+  do_sample: false
+  decoding_note: >-
+    Greedy deterministic decoding is requested with do_sample=false. The
+    adapter does not pass temperature, top_p or top_k; any library warnings
+    about ignored sampling parameters must be recorded in runtime logs and
+    must not trigger an undocumented configuration change.
+  max_new_tokens: 512
+  input_budget_tokens: 2048
+  retrieval_parent_top_k: 5
+  conditions:
+    llm_only: {uses_retrieval: false, guardrails: false}
+    rag_baseline: {uses_retrieval: true, guardrails: false}
+    rag_guarded: {uses_retrieval: true, guardrails: true, policy_version: phase06g6_publication_v2}
+  caveat: Same model/revision/prompt/decoding/output limit; retrieval context and policy differ by design. Guarded pre-check can prevent generation.
+metrics:
+  retrieval: [Recall@1, Recall@3, Recall@5, Recall@10, Precision@1, Precision@3, Precision@5, Precision@10, MRR, nDCG@3, nDCG@5, nDCG@10, HitRate@1, HitRate@3, HitRate@5, HitRate@10]
+  generation: [generation_success, empty_response, truncation, citation_structure, document_attribution, publication_decision, token_counts, stage_latencies]
+  qualitative: [accuracy_against_available_reference, context_fidelity, completeness, unsupported_assertions, contradictions, citation_claim_alignment, appropriate_abstention, excessive_refusal, french_quality]
+  no_composite_quality_score: true
+  latency_denominators: generation_latency_only_for_attempted_generations; blocked_before_generation_is_not_zero_seconds
+  repeated_outputs: do_not_count_reused_raw_generation_as_a_new_generation
+freeze:
+  exact_config_and_artifact_sha256_required: true
+  runtime_versions_required: true
+  test_bundle_requires_explicit_confirmation: true
+  labels_and_answers_excluded_from_colab_bundle: true
+  final_test_metrics_single_run: true
+  corrections_after_test: record_and_preserve_prior_run; rerun_requires_new_protocol_revision

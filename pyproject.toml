@@ -1,0 +1,12 @@
+[project]
+name = "legalmind-ai"
+version = "0.1.0"
+description = "Plateforme d'IA générative et RAG spécialisée dans le droit marocain (projet académique EMSI Marrakech)."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

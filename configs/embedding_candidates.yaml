@@ -1,0 +1,104 @@
+# ==============================================================================
+# Configuration des candidats d'embeddings et stratégie Phase 5A (LegalMind AI)
+# ==============================================================================
+
+phase5a:
+  version: "1.0.0"
+  eligible_corpus_path: "data/processed/subsets/retrieval_eligible.parquet"
+  dataset_manifest_path: "data/processed/metadata/dataset_manifest.json"
+  excluded_domain_note: "consumer_protection (CON_LAW_31_08, 206 articles OCR) exclu du futur index fiable tant que non validé humainement."
+
+  # Candidats retenus pour la phase expérimentale comparative (Phase 5B)
+  candidates:
+    multilingual_e5_small:
+      model_id: "intfloat/multilingual-e5-small"
+      official_url: "https://huggingface.co/intfloat/multilingual-e5-small"
+      architecture: "Multilingual-MiniLM-L12-H384 / XLM-RoBERTa distilled (12 couches)"
+      parameters_millions: 118
+      embedding_dim: 384
+      max_seq_length_tokens: 512
+      tokenizer: "XLMRobertaTokenizer (SentencePiece, vocab ~250k)"
+      pooling: "mean"
+      normalize_l2: true
+      prefixes:
+        query: "query: "
+        passage: "passage: "
+      languages_count_approx: 100
+      supports_french: true
+      supports_arabic: true
+      license: "MIT"
+      estimated_fp16_vram_gb: 0.5
+      estimated_fp32_ram_gb: 1.0
+      local_gtx1650ti_feasible: true
+      colab_free_t4_feasible: true
+      role: "baseline_rapide"
+
+    multilingual_e5_base:
+      model_id: "intfloat/multilingual-e5-base"
+      official_url: "https://huggingface.co/intfloat/multilingual-e5-base"
+      architecture: "XLM-RoBERTa-base (12 couches)"
+      parameters_millions: 278
+      embedding_dim: 768
+      max_seq_length_tokens: 512
+      tokenizer: "XLMRobertaTokenizer (SentencePiece, vocab ~250k)"
+      pooling: "mean"
+      normalize_l2: true
+      prefixes:
+        query: "query: "
+        passage: "passage: "
+      languages_count_approx: 100
+      supports_french: true
+      supports_arabic: true
+      license: "MIT"
+      estimated_fp16_vram_gb: 0.8
+      estimated_fp32_ram_gb: 1.5
+      local_gtx1650ti_feasible: true
+      colab_free_t4_feasible: true
+      role: "compromis_local_qualite"
+
+    bge_m3:
+      model_id: "BAAI/bge-m3"
+      official_url: "https://huggingface.co/BAAI/bge-m3"
+      architecture: "XLM-RoBERTa-large (24 couches, multi-fonctionnel Dense + Sparse + ColBERT)"
+      parameters_millions: 568
+      embedding_dim: 1024
+      max_seq_length_tokens: 8192
+      tokenizer: "XLMRobertaTokenizer (SentencePiece, vocab 250 002)"
+      pooling: "cls"
+      normalize_l2: true
+      prefixes:
+        query: ""
+        passage: ""
+      languages_count_approx: 100
+      supports_french: true
+      supports_arabic: true
+      license: "MIT"
+      estimated_fp16_vram_gb: 1.5
+      estimated_fp32_ram_gb: 2.8
+      local_gtx1650ti_feasible: "serré en FP16 sur 4 Go VRAM (batch faible) ; déport Colab T4 recommandé pour l'indexation"
+      colab_free_t4_feasible: true
+      role: "modele_principal_cible"
+
+  # Stratégie de chunking préparatoire (aucun chunk généré en Phase 5A)
+  chunking_strategy:
+    primary_unit: "article"
+    no_silent_truncation: true
+    include_prefix_and_metadata_in_budget: true
+    metadata_header_template: "[{document_id} | {legal_domain} | Art. {article_number}]"
+    subchunking_for_long_articles:
+      trigger: "real_token_count > model_safe_budget"
+      split_order:
+        - "paragraph (\\n\\n)"
+        - "alinea / numbered_list"
+        - "sentence_boundary"
+      overlap_tokens: 64
+      parent_child_linking: true
+      parent_id_field: "article_id"
+
+  # Architecture d'échange Local <-> Google Colab
+  colab_exchange_contract:
+    input_bundle: "artifacts/colab/embedding_input_bundle.zip"
+    output_bundle: "artifacts/colab/embedding_output_bundle.zip"
+    vectors_format: "float32 .npy (ou .npz) normalisés L2, alignés par ordre de chunk_id"
+    metadata_format: "jsonl + manifeste JSON avec SHA-256"
+    faiss_index_format: "IndexFlatIP (cosinus sur vecteurs normalisés L2)"

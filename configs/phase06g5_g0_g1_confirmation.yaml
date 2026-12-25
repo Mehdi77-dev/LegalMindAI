@@ -1,0 +1,67 @@
+schema_version: "1.0"
+experiment_id: legalmind_phase06g5_g0_g1_dev_confirmation
+status: prepared_exploratory_not_run
+baseline_profile: configs/operational_rag.yaml
+baseline_profile_unchanged: true
+source_experiment_config: configs/rag_pipeline_v2_experimental.yaml
+source_prompt_config: configs/legal_prompts_v2_experimental.yaml
+dataset_version: 1.1.0-candidate
+question_source: data/evaluation/candidates/phase06g5_g0_g1_dev16_candidate.jsonl
+question_count: 16
+split: dev_candidate_only
+annotations_sent_to_colab: false
+test_questions_included: false
+retrieval:
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dimension: 1024
+  index_type: IndexFlatIP
+  top_k_parent_articles: 5
+  max_passages_per_parent: 2
+  normalize_l2: true
+  dynamic_query_encoding: true
+  expected_answers_or_article_ids_used_for_retrieval: false
+context:
+  renderer: render_context_phase06f_compatible
+  prompt_id: phase06b_rag_reference
+  prompt_revision: phase06b_notebook_09_RAG_SYSTEM
+  input_budget_tokens: 2048
+  same_passage_ids_for_g0_g1: true
+  same_prompt_for_g0_g1: true
+generator:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  precision: fp16
+  do_sample: false
+  attention_mask: explicit
+  max_new_tokens:
+    G0: 256
+    G1: 512
+  only_g0_g1_change: output_token_limit
+  no_sampling_parameters: true
+  output_order:
+    method: alternating_by_question_pair
+    even_candidate_position_first: G0
+    odd_candidate_position_first: G1
+    smoke_test: first_covered_question_G0_counts_as_experiment
+    random_seed: 6705
+guardrails:
+  pre_generation_scope_gate: identical_for_g0_g1
+  post_generation_publication_policy: configs/phase06g5_publication_policy.yaml
+  document_aliases: configs/document_attribution_aliases.yaml
+  cosine_threshold_enabled: false
+  prompt_unchanged_by_controls: true
+  retries: 0
+tracing:
+  max_condition_rows: 32
+  generation_attempts_at_most: 32
+  checkpoint_after_each_condition: true
+  record_raw_and_published_separately: true
+  record_finish_reason_if_exposed: true
+  record_unknown_unsupported_finish_reason_as_unavailable: true
+  include_provenance: true
+  publication_policy_version: phase06g5_publication_policy_v1
+limitations:
+  - "Review candidate labels remain pending and are excluded from the Colab bundle."
+  - "No unused covered multi-article candidate remains after excluding the eight 6G.4 questions; the new covered subset spans distinct articles but has no multi-article question."
+  - "Structural source attribution is not semantic or legal validation."

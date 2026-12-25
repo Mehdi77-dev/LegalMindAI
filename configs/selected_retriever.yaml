@@ -1,0 +1,62 @@
+selection_status: selected_on_exploratory_dev
+dataset_version: 1.1.0-candidate
+corpus:
+  eligible_articles: 1944
+  excluded_ocr_articles: 206
+  canonical_chunks: 1999
+primary:
+  method: dense
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dimension: 1024
+  index_type: IndexFlatIP
+  vector_normalization: l2
+  initial_top_k_distinct_parent_articles: 5
+  deduplicate_by: parent_article_id
+  artifacts:
+    embedding_matrix:
+      path: artifacts/versions/embeddings_v1.1.0_candidate/bge_m3.npy
+      sha256: 0bb419426ba715631321808aa0f2e7e6618b000693255a7c87c5fc71a7627f98
+    canonical_chunks:
+      path: artifacts/versions/embeddings_v1.1.0_candidate/canonical_chunks.jsonl
+      sha256: 97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e
+    faiss_index:
+      path: artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss
+      sha256: 1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df
+    row_mapping:
+      path: artifacts/versions/indexes_v1.1.0_candidate/index_row_mapping.jsonl
+      sha256: d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce
+alternative:
+  method: dense
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  dimension: 384
+  index_type: IndexFlatIP
+  vector_normalization: l2
+  artifacts:
+    embedding_matrix:
+      path: artifacts/versions/embeddings_v1.1.0_candidate/multilingual_e5_small.npy
+      sha256: 3cf6a5af220f75148e3a88b0d7c7c3c86387107ee44cbc098574a8bc72aed6a6
+    faiss_index:
+      path: artifacts/versions/indexes_v1.1.0_candidate/multilingual_e5_small.faiss
+      sha256: eaf329448a9898264dcc4aa3bcff59cc455c54337dd22e1fa2037bdd8607060a
+evaluation_provenance:
+  mode: exploratory_dev
+  source: reports/retrieval/exploratory_dev_results/aggregate_metrics.csv
+  summary: reports/retrieval/exploratory_dev_results/summary.json
+  answerable_dev_questions: 30
+  out_of_scope_dev_questions: 6
+  test_questions_included: 0
+  test_metrics_computed: false
+  human_annotation_status: pending
+  bge_m3:
+    recall_at_5: 0.9666666666666667
+    mrr: 0.8909722222222223
+    ndcg_at_10: 0.903993327956266
+  latency:
+    index_search_mean_ms: 0.9979305556650312
+    index_search_p95_ms: 1.4146249986879411
+notes:
+  - Scores are exploratory results on candidate annotations and do not certify legal correctness.
+  - Test remains frozen and must be evaluated only after the human review protocol is satisfied.
+  - Similarity scores are not probabilities of answer correctness.

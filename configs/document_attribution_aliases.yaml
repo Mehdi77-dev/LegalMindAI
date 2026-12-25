@@ -1,0 +1,37 @@
+schema_version: "1.0"
+policy_version: phase06g5_document_aliases_v1
+documents:
+  LAB_LAW_65_99:
+    canonical_name: "Loi n° 65-99 relative au Code du travail"
+    aliases:
+      - "Code du travail"
+      - "Code du Travail"
+      - "loi n° 65-99"
+      - "loi 65-99"
+  OBL_DOC_1913:
+    canonical_name: "Code des Obligations et des Contrats"
+    aliases:
+      - "Code des Obligations et des Contrats"
+      - "Code des obligations et des contrats"
+      - "DOC"
+      - "Dahir du 9 ramadan 1331"
+  CON_LAW_31_08:
+    canonical_name: "Loi n° 31-08 édictant des mesures de protection du consommateur"
+    retrieval_eligible: false
+    aliases:
+      - "loi n° 31-08"
+      - "loi 31-08"
+      - "protection du consommateur"
+  NOT_IN_ELIGIBLE_CORPUS_FAMILY:
+    canonical_name: "Code de la famille marocain"
+    retrieval_eligible: false
+    aliases:
+      - "Code de la famille marocain"
+      - "Code de la famille"
+      - "Moudawana"
+rules:
+  compare_named_document_to_resolved_source: true
+  number_match_alone_is_document_attribution: false
+  auto_correct_document_name: false
+  preserve_raw_response: true
+  semantic_claim_support_assessed: false

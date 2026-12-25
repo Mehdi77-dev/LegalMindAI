@@ -1,0 +1,39 @@
+# ==============================================================================
+# Configuration OCR — Phase 3B (Google Colab / Tesseract CPU)
+# ==============================================================================
+
+ocr:
+  engine: "tesseract"
+  # Sur Google Colab (Ubuntu), tesseract est installé dans /usr/bin/tesseract
+  tesseract_cmd_colab: "/usr/bin/tesseract"
+  language: "fra"
+  verify_languages:
+    - "fra"
+    - "osd"
+
+  # Paramètres de comparaison exploratoire (Étape 4 du notebook)
+  dpi_candidates:
+    - 200   # Résolution native approximative des images 1-bit de CON_LAW_31_08.pdf
+    - 300
+    - 400
+  psm_candidates:
+    - 3     # Segmentation automatique complète (sans OSD)
+    - 4     # Colonne unique de texte de tailles variables
+    - 6     # Bloc de texte uniforme
+
+  # Paramètres par défaut (modifiables dans le notebook après comparaison visuelle)
+  default_dpi: 200
+  default_psm: 3
+  default_preprocessing: "original_gray"
+
+  # Seuils heuristiques pour la file de révision humaine (ne mesurent pas l'exactitude juridique)
+  heuristics:
+    low_confidence_word_threshold: 60.0
+    page_review_mean_confidence_threshold: 75.0
+    min_words_per_page: 20
+
+target_document:
+  document_id: "CON_LAW_31_08"
+  relative_pdf_path: "data/raw/consumer_protection/CON_LAW_31_08.pdf"
+  expected_pages: 25
+  expected_sha256: "139a6b3b13853d522107cc8f4e291a67bcbc70114ba2b3a4ba2f9a84b8f630b0"

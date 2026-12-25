@@ -1,0 +1,49 @@
+{
+  "dataset_version": "1.1.0-candidate",
+  "embedding_version": "v1.1.0-candidate",
+  "article_count": 1944,
+  "chunk_count": 1999,
+  "models": {
+    "multilingual_e5_small": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "commit_hash": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "max_tokens_observed": 384
+    },
+    "multilingual_e5_base": {
+      "model_id": "intfloat/multilingual-e5-base",
+      "commit_hash": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "max_tokens_observed": 384
+    },
+    "bge_m3": {
+      "model_id": "BAAI/bge-m3",
+      "commit_hash": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "max_tokens_observed": 382
+    }
+  },
+  "input_bundle_sha256": "876a844bacf98bddcde84df3df28804ce6b50a7e961746a0e6d90cde1c5f9a0e",
+  "files": {
+    "multilingual_e5_base.npy": {
+      "size_bytes": 6141056,
+      "sha256": "bb42be296b3c90d0ffef5b30614ee9d41be274f7b952526bb74ddde8db57b11b"
+    },
+    "bge_m3.npy": {
+      "size_bytes": 8188032,
+      "sha256": "0bb419426ba715631321808aa0f2e7e6618b000693255a7c87c5fc71a7627f98"
+    },
+    "retrieval_eligible.jsonl": {
+      "size_bytes": 5808125,
+      "sha256": "b6b340ded1b16db42b8a0f3fc74f46275e35bb38e3a1d51a7d8281261be054da"
+    },
+    "multilingual_e5_small.npy": {
+      "size_bytes": 3070592,
+      "sha256": "3cf6a5af220f75148e3a88b0d7c7c3c86387107ee44cbc098574a8bc72aed6a6"
+    },
+    "canonical_chunks.jsonl": {
+      "size_bytes": 1805120,
+      "sha256": "97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e"
+    }
+  }
+}

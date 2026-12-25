@@ -1,0 +1,88 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_schema_version": "1.0.0",
+  "builder_pipeline_version": "1.0.0",
+  "segmentation_pipeline_version": "1.2.1",
+  "generated_at_utc": "2026-12-14T19:29:39.767723+00:00",
+  "total_documents": 11,
+  "total_articles": 2150,
+  "eligible_articles": 1944,
+  "excluded_articles": 206,
+  "supplementary_segments": 274,
+  "exclusion_reason_counts": {
+    "no_human_validation": 206,
+    "ocr_low_confidence_detected": 203,
+    "ocr_unverified_source": 206,
+    "ocr_partial_header_number_only_verified": 2
+  },
+  "articles_by_domain": {
+    "consumer_protection": 206,
+    "labor_law": 628,
+    "obligations_contracts": 1316
+  },
+  "articles_by_document": {
+    "CON_LAW_31_08": 206,
+    "LAB_DEC_2_04_422": 2,
+    "LAB_DEC_2_04_469": 3,
+    "LAB_DEC_2_04_512": 6,
+    "LAB_DEC_2_04_513": 4,
+    "LAB_DEC_2_04_514": 5,
+    "LAB_DEC_2_04_569": 7,
+    "LAB_DEC_2_04_570": 6,
+    "LAB_DEC_2_10_183": 6,
+    "LAB_LAW_65_99": 589,
+    "OBL_DOC_1913": 1316
+  },
+  "input_sha256": {
+    "configs/legal_sources.yaml": "46d86e07cdd155c609312dc4aada93840245c7db29372b4d6cd73b29baa0a52a",
+    "configs/segmentation_corrections.yaml": "9c5062c8d4381decb8e0ff181e9c23610c2b984ed3a25922f51beb99d0f0fdc8",
+    "data/interim/metadata/segmentation_manifest.json": "2c0b71ec42c4ed5437fb3a1d470ba29b454ed044a5a1114150c3de7744226175",
+    "data/interim/segmented_articles/consumer_protection/CON_LAW_31_08.jsonl": "c0afd3ffffd922ac5aeeff0270ab8aa9c0ee3c418805af9caedb817def7ac7c2",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_422.jsonl": "d2c3fa5b6959c9d46bcc0e379ec7cc3b64ad8b315561b8393206e79adad0eee8",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_469.jsonl": "66569cbb23cebc5455b7e5ca7c46c673e86572e116e3d5f937702daff61a90c0",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_512.jsonl": "3293984cd707ced2146caae07bd1eaa4e64d2614f18c73fc2471618fa310fc83",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_513.jsonl": "9a13847ebb7e229fe50f986a2278c5e91d2f0f416e1aba42248616ddf2a82982",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_514.jsonl": "984a5ba001274638794712105344d64e16853458342934c33d521790e3de4c66",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_569.jsonl": "9c0e1dbc8de393741cd3e0f1e888adf3e6a1fcb7d2b89f887dd8abade6aadfd9",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_04_570.jsonl": "756837d80d21d0d5584b3d6cb59b83963d6083d75fe9985700a32c3681844ff8",
+    "data/interim/segmented_articles/labor_law/LAB_DEC_2_10_183.jsonl": "5758dcf5454e4b035e0dfde70759570eaacca908af022c7f515cdd9b1b2809f7",
+    "data/interim/segmented_articles/labor_law/LAB_LAW_65_99.jsonl": "8994544d925b06f68120a0c17a62a74602dcfe8caaf9a8f46a964ddbbecb455f",
+    "data/interim/segmented_articles/obligations_contracts/OBL_DOC_1913.jsonl": "b3ccf9132df75f5e587507db15f77b4368a264523530ae2469fe4fcf887eab7a",
+    "data/interim/unassigned_text/CON_LAW_31_08.jsonl": "a41327e25cab309b0d772397c4e60ff481204a7d899b1cca4ae11f24d16d72f8",
+    "data/interim/unassigned_text/LAB_DEC_2_04_422.jsonl": "c26ceaac7ca32af836863bc3c0928565f70128e0c014dd0b913d91ce8bd4eb42",
+    "data/interim/unassigned_text/LAB_DEC_2_04_469.jsonl": "9198540e0aef4052c06c788ee925e2ebe4b1d9e0a2a6348450e31d99d33b95c2",
+    "data/interim/unassigned_text/LAB_DEC_2_04_512.jsonl": "406a4f8709b4d087094ed1f72177ac59acf7d991f914e02dd8b281d789d3f45d",
+    "data/interim/unassigned_text/LAB_DEC_2_04_513.jsonl": "d94bb10c808996f70cb30a82a1f0668aefe8fb1da050fbbf76956a4cfc79690e",
+    "data/interim/unassigned_text/LAB_DEC_2_04_514.jsonl": "49cbf2ea4401e0731abc7b1d2606841133e2f8c10556857755d9ae6ced038a67",
+    "data/interim/unassigned_text/LAB_DEC_2_04_569.jsonl": "ce4dd9e5f28a7a5b65fe096ee9230aed583f1797e38fbbbb5cfb959d67bda42c",
+    "data/interim/unassigned_text/LAB_DEC_2_04_570.jsonl": "f7e5fe6ca3651e9b04c8d37589b7ffeaa573c17dbf184b3f1e02862654d17335",
+    "data/interim/unassigned_text/LAB_DEC_2_10_183.jsonl": "b68aec267d11353a4c26dbbd023fe08a811f9df8af2720c1e8a8f2a4bdf2b7ef",
+    "data/interim/unassigned_text/LAB_LAW_65_99.jsonl": "0e5fca7113a48c71248f600475fc63490dc5f90abdf5c202f94483ab10592ef2",
+    "data/interim/unassigned_text/OBL_DOC_1913.jsonl": "f5f449ac3e30234cdd4e391cb8c1797cb0c7ea4bd01fc1c3ff6d3a75e8dd0620",
+    "data/raw/metadata/raw_manifest.json": "1160906aeb1544bb4998878e723ac349255fbef9d9a81e3df9f37f016c687577"
+  },
+  "output_sha256": {
+    "data/processed/legal_articles.jsonl": "e79d1c2e7a846ccaed3ab2949f413cc7094b077d14506351661254667d589798",
+    "data/processed/legal_articles.parquet": "4aeaaaff57cabbb1c3d8022d4403fb84052ffbc5936518a075b3d3df207aaec5",
+    "data/processed/subsets/retrieval_eligible.parquet": "9302fd5c82c7759895edf6ffe0a7d5fa3e30f071a98f7c79b898d2f316725f26",
+    "data/processed/subsets/review_required.parquet": "578ad0f37666a89b9683926cb15e6b1045a76ea66db2130f8e563524f4e28d16",
+    "data/processed/legal_supplementary_text.jsonl": "de644d00eb6da9064e6aaeaf8f4a5dfaff02f612550212b506e8757c0e587e1c",
+    "data/processed/metadata/dataset_schema.json": "5362bf9d3ebc74cf7f6f37a4b521a4df577e722d8f4ca1182528eb0984a49c6f",
+    "data/processed/metadata/dataset_review_queue.jsonl": "d1055fa729eaa3cbb67dcb266d8fff4843c866210ee3f7b4cf69505102e34457"
+  },
+  "output_size_bytes": {
+    "data/processed/legal_articles.jsonl": 6391435,
+    "data/processed/legal_articles.parquet": 1134789,
+    "data/processed/subsets/retrieval_eligible.parquet": 1000160,
+    "data/processed/subsets/review_required.parquet": 156978,
+    "data/processed/legal_supplementary_text.jsonl": 152066,
+    "data/processed/metadata/dataset_schema.json": 9793,
+    "data/processed/metadata/dataset_review_queue.jsonl": 82079
+  },
+  "known_limitations": [
+    "Les 206 articles de CON_LAW_31_08 proviennent d'un OCR non validé humainement dans son intégralité.",
+    "LAB_LAW_65_99 est consolidé au 2011-10-26 et OBL_DOC_1913 au 2021-03-18 ; d'éventuels amendements ultérieurs ne sont pas vérifiés.",
+    "La référence arabe CON_LAW_31_08_AR_REF (consolidée au 2025-05-22) est strictement exclue du dataset français."
+  ],
+  "build_status": "built"
+}

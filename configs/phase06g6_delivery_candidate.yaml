@@ -1,0 +1,111 @@
+schema_version: "1.0"
+profile_id: legalmind_phase06g6_delivery_candidate_v1
+status: candidate_not_operational
+service_entrypoint: src.generation.rag_service_phase06g6.Phase06G6DeliveryService
+historical_baseline:
+  config: configs/operational_rag.yaml
+  sha256: f0522903e7e5f411962b221c39f321f5426ea60859f28140e47f79c66e64de51
+  preserve_unchanged: true
+dataset:
+  version: 1.1.0-candidate
+  eligible_articles: 1944
+  excluded_ocr_articles: 206
+  canonical_chunks: 1999
+  test_questions_included: false
+retriever:
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dimension: 1024
+  index_type: IndexFlatIP
+  normalize_query_l2_float32: true
+  top_k_parent_articles: 5
+  max_passages_per_parent: 2
+  artifacts:
+    index: {path: artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss, sha256: 1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df}
+    row_mapping: {path: artifacts/versions/indexes_v1.1.0_candidate/index_row_mapping.jsonl, sha256: d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce}
+    canonical_chunks: {path: artifacts/versions/embeddings_v1.1.0_candidate/canonical_chunks.jsonl, sha256: 97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e}
+generator:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  precision: fp16
+  runtime: Google Colab GPU
+  do_sample: false
+  max_new_tokens: 512
+  input_budget_tokens: 2048
+  prompt_id: phase06b_rag_reference
+  prompt_revision: phase06b_notebook_09_RAG_SYSTEM
+  prompt_variant: P0
+  prompt_config: configs/legal_prompts.yaml
+  prompt_sha256: 46a288dffdcb0dd2f1bbfb60ac22045235c4f374d94aaed05bd6f3ec3bcfc778
+  system: >-
+    Tu es un assistant d’information juridique marocaine. Réponds en français,
+    prudemment; n’invente pas de citation. Utilise uniquement les extraits
+    fournis, cite leurs numéros d’article, et signale les preuves insuffisantes.
+context:
+  profile: phase06g5_G1_context
+  input_budget_tokens: 2048
+  top_k_parent_articles: 5
+  max_passages_per_parent: 2
+  preserve_complete_passages: true
+  exclusion_reason_required: true
+  exclude_ineligible_ocr: true
+guardrails:
+  scope_policy: configs/corpus_scope_phase06g6.yaml
+  scope_policy_version: legal_corpus_scope_v2_dev_experimental
+  publication_policy: configs/phase06g6_publication_policy.yaml
+  publication_policy_version: phase06g6_publication_v2
+  attribution_aliases: configs/document_attribution_aliases.yaml
+  cosine_threshold_enabled: false
+  semantic_support_assessed: false
+  automatic_retry: false
+  truncated_text_completion: false
+runtime_versions:
+  target_package_set:
+    transformers: 4.57.1
+    accelerate: 1.11.0
+    huggingface-hub: 0.36.0
+    tokenizers: 0.22.1
+    safetensors: 0.6.2
+    sentence-transformers: 5.1.2
+    faiss-cpu: 1.16.1
+  effective_versions_must_be_recorded_in_each_run: true
+  note: >-
+    Les versions Transformers/Accelerate/Tokenizers effectives ne figurent pas
+    toutes dans le manifeste 6G.5; cette liste est la cible à confirmer dans le
+    runtime avant génération, non une mesure rétroactive.
+integrity:
+  files:
+    - {path: configs/selected_retriever.yaml, sha256: d7561249f5b6d1fe45fcb0bd9981cc691560b493400050cc0c7afe8d9a6eee9e}
+    - {path: configs/operational_rag.yaml, sha256: f0522903e7e5f411962b221c39f321f5426ea60859f28140e47f79c66e64de51}
+    - {path: configs/selected_generator.yaml, sha256: ec55e2cd85108b78e71f1ac6fc64a3b0bf693cd3b9c34414d326581231ab831c}
+    - {path: configs/rag_pipeline.yaml, sha256: 08d9bba1f0751056d5f38d1e06e936e88ded393b3ffd85d23877e8c981a3a145}
+    - {path: configs/legal_prompts.yaml, sha256: 46a288dffdcb0dd2f1bbfb60ac22045235c4f374d94aaed05bd6f3ec3bcfc778}
+    - {path: configs/guardrails.yaml, sha256: 357d6b63cc0bc609c1c3261e8e555e4ab75f76a80f47dba50ff18400ed6f606b}
+    - {path: configs/document_attribution_aliases.yaml, sha256: 0ef6a322aab2613678ea43ff98936a44bbfeffd9f1d9ac988e71f360290281ec}
+    - {path: configs/corpus_scope_phase06g6.yaml, sha256: 0ad01fd5970c2a34d0090434eada960da5b181cc2294954548dca873fabf2c0e}
+    - {path: configs/phase06g6_publication_policy.yaml, sha256: c3f68f1772dcf3a01cee3d8a3d1075f85c3596a982ba79c13494246a3f1765db}
+    - {path: artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss, sha256: 1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df}
+    - {path: artifacts/versions/indexes_v1.1.0_candidate/index_row_mapping.jsonl, sha256: d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce}
+    - {path: artifacts/versions/embeddings_v1.1.0_candidate/canonical_chunks.jsonl, sha256: 97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e}
+  modules:
+    - {path: src/__init__.py, sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855}
+    - {path: src/analysis/__init__.py, sha256: 2667992acc29b8f25e32889c9011847f2fc029f3ea53b254580d253ea7255533}
+    - {path: src/analysis/phase07_colab_runner.py, sha256: 5561b89857a5acd63725f3eec47439e78a3b9318b2f15928d7420e73610f3e0b}
+    - {path: src/retrieval/__init__.py, sha256: 7ad5f719f3daa847d173780f71431afde8aa96fade4e2ba839bed4a309c91fea}
+    - {path: src/retrieval/bm25_hybrid.py, sha256: 69622cfc3b769912752988ae753259d0cce9441a33096a615ee8ba790ea262d3}
+    - {path: src/generation/__init__.py, sha256: 435353674a5d59c4e0c7848fcd3baa5b6fd423d99ee01116f72ac8bc4416e71b}
+    - {path: src/generation/rag_service.py, sha256: 4533223cf790773db6c331dd7e06692d85e94bfda6e272f6bd1588842fb8ecec}
+    - {path: src/generation/colab_adapters.py, sha256: f81b9ae6732d83795787eba9d8ba678297a8e4ea4ea985fbcda5d376176e3247}
+    - {path: src/generation/rag_service_phase06g6.py, sha256: 86fdf0732cefb9ea7ccbecce3724af7e2b0c720d1f8db2f940d2ade16124d50f}
+    - {path: src/generation/phase06g6_evaluation.py, sha256: fbf37247d5c19b265457dea6adb62dd1a6c3e0c1ba1c7401300f50cbd1bb9ae4}
+    - {path: src/generation/guardrails_v3_experimental.py, sha256: bcf42657d34cdb1d0ef7c2fd98f5a311d38a5028a74573c99a7d4358cf964e58}
+    - {path: src/generation/publication_contract_v2_experimental.py, sha256: 68fef37df1c59e8346f94cb7bad9032e44154d2e66f93adcc2bdcf8eef59bcd0}
+    - {path: src/generation/citation_evidence_v3_experimental.py, sha256: 8043b70706bf934743346ae9a830c47a56d79fff4c2fa20034a29bee1f3d3fd6}
+    - {path: src/generation/citation_attribution.py, sha256: 8fbd47e23e00c119d46a6462151c2aef544323256f3bed2af6d1da873aa31cc4}
+    - {path: src/generation/citation_validation_v2_experimental.py, sha256: 9cebd01af1e6df703bf04bb6fb50443aa6895a881872eca184ddd5dc48149ef8}
+    - {path: src/generation/guardrails.py, sha256: 25c1c1b0118c983c6e39456709b8b2a3ee0070f1e902d900cc33e0c88c213221}
+    - {path: src/generation/citation_validation.py, sha256: 434584c6e39ac4b2a387b2b4987c0fbf632431f47fd179d39d9eb3d5a4703db6}
+    - {path: src/generation/legal_prompts.py, sha256: 3a59d97d61a645bb8a2d15dc19567b2886d94c639655f846ddad3998ba3f0a8a}
+    - {path: src/generation/rag_pipeline.py, sha256: f7c65a4d614777996e029ac256387c1bddc8c3925efd08233a40a007d21ed310}
+    - {path: src/generation/rag_pipeline_delivery.py, sha256: 95f1ea7c88fe96a3595b447152fcf2e1f5086fef26f7a2a9b6c0fd5720a98e7c}
+    - {path: src/retrieval/rag_index.py, sha256: 213f69fba2da1f55912165d54f22fd0f4a98d3992b5f702a7bcf9369086f4a81}

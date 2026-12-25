@@ -1,0 +1,1 @@
+"""LegalMind demo backend package."""

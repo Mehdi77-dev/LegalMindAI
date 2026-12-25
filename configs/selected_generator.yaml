@@ -1,0 +1,59 @@
+selection_status: provisional_selected_on_dev_assisted_review
+selected_generator:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  precision: fp16
+  device: Google Colab GPU
+  tested_gpu: Tesla T4
+  prompt_condition_candidate: rag_guardrails
+  decoding:
+    do_sample: false
+    max_new_tokens: 256
+    input_budget_tokens: 2048
+  observed_pilot:
+    bundle_sha256: cfd5cefc65589bf47f41ebcb2891121f172585c7abe3f4604c161bad69433bf3
+    question_count: 8
+    successful_generations: 24
+    generation_mean_seconds: 10.201
+    generation_median_seconds: 10.556
+    generation_p95_nearest_rank_seconds: 17.539
+    mean_tokens_per_second: 21.362
+    model_load_seconds_observed: 124.981
+    peak_allocated_vram_gib: 5.980
+  rationale:
+    - RAG condition had stronger citation traceability than 1.5B and a higher assistant-assisted ordinal core score.
+    - Guardrail condition produced the only clean abstention on the two dev out-of-scope questions.
+    - It remains slower and uses about twice the peak GPU allocation of the 1.5B candidate.
+    - Guardrails still failed to abstain on the consumer-protection question; a prompt alone is not a reliable domain gate.
+  limitations:
+    - Based on eight dev questions and one greedy generation per question and condition.
+    - Qualitative scores are assistant-assisted review, not human or legal validation.
+    - 11 of 24 3B outputs reached max_new_tokens in this run and may be truncated.
+    - The original experiment did not pass an explicit attention_mask; the later notebook correction does not change these results.
+    - Test split was not accessed; annotations remain pending.
+    - Model load time includes tokenizer/model initialization and may include network/cache effects.
+  license:
+    name: Qwen Research License
+    permitted_context: non-commercial research/evaluation only
+    commercial_use: separate permission/license required
+    recheck_before_deployment: true
+fallback_generator:
+  model_id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  precision: fp16
+  tested_gpu: Tesla T4
+  peak_allocated_vram_gib: 3.061
+  mean_tokens_per_second: 29.793
+  license: Apache-2.0
+  status: technically_successful_quality_alternative
+retrieval:
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dataset_version: 1.1.0-candidate
+  index: FAISS IndexFlatIP
+  initial_parent_top_k: 5
+validation_status:
+  phase06B: preliminary_dev_pilot_complete
+  human_legal_review: pending
+  test_evaluation: not_run
+  phase06C: not_started

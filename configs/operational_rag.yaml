@@ -1,0 +1,75 @@
+schema_version: "1.0"
+profile_id: legalmind_rag_candidate_v1
+source_configs:
+  retriever_selection: configs/selected_retriever.yaml
+  generator_selection: configs/selected_generator.yaml
+  pipeline: configs/rag_pipeline.yaml
+  prompt_variants: configs/legal_prompts.yaml
+  guardrails: configs/guardrails.yaml
+dataset:
+  version: 1.1.0-candidate
+  total_articles: 2150
+  eligible_articles: 1944
+  excluded_ocr_articles: 206
+  canonical_chunks: 1999
+  test_questions_included: false
+retriever:
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dimension: 1024
+  index_type: IndexFlatIP
+  normalize_query_l2_float32: true
+  top_k_parent_articles: 5
+  max_passages_per_parent: 2
+  artifacts:
+    index: {path: artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss, sha256: 1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df}
+    row_mapping: {path: artifacts/versions/indexes_v1.1.0_candidate/index_row_mapping.jsonl, sha256: d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce}
+    canonical_chunks: {path: artifacts/versions/embeddings_v1.1.0_candidate/canonical_chunks.jsonl, sha256: 97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e}
+generator:
+  primary: {model_id: Qwen/Qwen2.5-3B-Instruct, revision: aa8e72537993ba99e69dfaafa59ed015b17504d1, precision: fp16}
+  alternative: {model_id: Qwen/Qwen2.5-1.5B-Instruct, revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306, precision: fp16}
+  runtime: google_colab_gpu
+  do_sample: false
+  max_new_tokens: 256
+  input_budget_tokens: 2048
+prompt:
+  config: configs/legal_prompts.yaml
+  selected_variant: P0
+  status: provisional_selected_on_dev
+guardrails:
+  config: configs/guardrails.yaml
+  candidate_profile: guarded_dev_provisional
+  operational_default: false
+  weak_similarity_signal_threshold: 0.50
+  candidate_combined_cosine_threshold: 0.55
+  candidate_combined_policy_enabled: false
+  similarity_is_probability: false
+  automatic_retry: false
+  publish_truncated_answer: false
+  semantic_or_legal_validation: false
+modes:
+  llm_only:
+    uses_retrieval: false
+    prompt_variant: P0
+    guardrails: false
+  rag_baseline_p0:
+    uses_retrieval: true
+    prompt_variant: P0
+    guardrails: false
+  rag_guarded:
+    uses_retrieval: true
+    prompt_variant: P0
+    guardrails: true
+    untrusted_context_notice: true
+    note: "Le contexte de mode C inclut un avis anti-injection; P0/B n'en ajoute pas. Documenter ce facteur en comparaison future."
+comparison:
+  same_generator_across_modes: true
+  same_revision_across_modes: true
+  same_decoding_across_modes: true
+  retrieval_effect_isolated_by_llm_only_vs_rag_baseline: true
+  guardrail_package_isolated_by_rag_baseline_vs_rag_guarded: true
+  labels_sent_to_generator: false
+security:
+  exclude_ocr_articles: true
+  excluded_document_ids: [CON_LAW_31_08]
+  no_test_questions_or_annotations_in_bundle: true

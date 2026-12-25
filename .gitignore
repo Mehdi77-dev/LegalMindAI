@@ -1,0 +1,104 @@
+# Environnement virtuel Python
+.venv/
+.venv_inference/
+venv/
+env/
+
+# Caches Python et outils de test
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Variables d'environnement et secrets
+.env
+.run/
+node_modules/
+.npm-cache/
+.env.local
+.env.*.local
+!.env.example
+
+# Fichiers temporaires et logs
+*.tmp
+*.temp
+*.part
+*.bak
+*.swp
+*.log
+logs/
+
+# Données brutes et intermédiaires ; préserver le corpus structuré publié
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+!data/processed/
+!data/processed/**
+data/evaluation/*.jsonl
+data/evaluation/*.parquet
+data/evaluation/*.csv
+
+# Artefacts Colab, sauvegardes de tâche et livraisons locales
+artifacts/colab/
+artifacts/task_rollback_backups/
+submission/
+
+# Les artefacts versionnés indispensables à l'inférence sont réautorisés ci-dessous.
+artifacts/*
+!artifacts/versions/
+artifacts/versions/*
+!artifacts/versions/embeddings_v1.1.0_candidate/
+artifacts/versions/embeddings_v1.1.0_candidate/*
+!artifacts/versions/embeddings_v1.1.0_candidate/retrieval_eligible.jsonl
+!artifacts/versions/embeddings_v1.1.0_candidate/canonical_chunks.jsonl
+!artifacts/versions/embeddings_v1.1.0_candidate/embedding_manifest.json
+!artifacts/versions/indexes_v1.1.0_candidate/
+artifacts/versions/indexes_v1.1.0_candidate/*
+!artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss
+!artifacts/versions/indexes_v1.1.0_candidate/index_row_mapping.jsonl
+!artifacts/versions/indexes_v1.1.0_candidate/faiss_index_manifest.json
+
+# Modèles et poids téléchargés/entraînés (jamais committer)
+*.faiss
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.npy
+models/
+model_cache/
+hf_cache/
+huggingface_cache/
+**/hub/models--*/
+
+# Sorties de notebooks exécutés conservées localement
+notebooks/*executed*.ipynb
+notebooks/*with_outputs*.ipynb
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Systèmes d'exploitation (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Éditeurs et IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Unique FAISS index required by the Colab demo (exception after *.faiss).
+!artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss

@@ -1,0 +1,500 @@
+# ==============================================================================
+# Catalogue des sources juridiques marocaines — Phase 2A bis (LegalMind AI)
+# Dernière vérification : 2026-12-14
+# Tous les documents sont en attente de validation humaine avant téléchargement.
+# ==============================================================================
+
+metadata:
+  catalog_version: "1.1.0"
+  phase: "2A_bis"
+  country: "Maroc"
+  initial_language: "fr"
+  last_verification_date: "2026-12-14"
+  total_documents: 16
+  initial_fr_corpus_documents: 15
+  external_reference_documents: 1
+
+status_definitions:
+  corpus_scope:
+    - "initial_fr_corpus"        # Document destiné au corpus RAG initial en français
+    - "external_reference_only"  # Référence de contrôle hors corpus (ex. version arabe consolidée)
+  document_type:
+    - "original_text"            # Texte législatif original (Dahir / Loi)
+    - "consolidated_text"        # Texte consolidé intégrant des modifications
+    - "amending_text"            # Texte modificatif ou complétif
+    - "implementing_decree"      # Décret d'application
+    - "explanatory_document"     # Document explicatif non législatif
+  access_status:
+    - "verified_pdf"             # URL directe du PDF vérifiée (HTTP 200, application/pdf, signature %PDF-)
+    - "portal_only_unverified_pdf"  # Page officielle accessible, URL PDF directe non extraite
+    - "identified_only"          # Texte officiel identifié, URL PDF directe non vérifiée
+    - "inaccessible"             # URL testée mais inaccessible (timeout / erreur HTTP)
+  version_status:
+    - "original_published"             # Version originale publiée au Bulletin Officiel
+    - "consolidated_unverified_latest" # Version consolidée, sans preuve qu'elle intègre le dernier amendement à date
+    - "consolidated_reference_ar"      # Version consolidée officielle en arabe servant de référence de contrôle
+    - "amending_published"             # Loi modificative publiée au Bulletin Officiel
+    - "decree_published"               # Décret d'application publié au Bulletin Officiel
+  reuse_status:
+    - "public_official_unverified_terms"  # Source publique officielle, conditions de réutilisation explicites non trouvées
+    - "public_official_no_robots"         # Source publique officielle, robots.txt absent (404)
+    - "restricted_or_unclear"             # Restrictions ou mentions ambiguës
+  approval_status:
+    - "pending_human_validation"  # En attente de validation humaine avant Phase 2B
+    - "approved_for_download"     # Validé pour téléchargement (Phase 2B)
+    - "rejected"                  # Exclu du corpus
+
+official_portals:
+  - portal_id: "PORTAL_ADALA"
+    name: "Portail juridique Adala — Ministère de la Justice"
+    url: "https://adala.justice.gov.ma/fr"
+    http_status: 200
+    robots_txt_status: 404
+    notes: "Héberge les PDFs du Code du travail (LAB_LAW_65_99) et du DOC (OBL_DOC_1913) vérifiés (200 OK)."
+  - portal_id: "PORTAL_SGG"
+    name: "Secrétariat Général du Gouvernement (SGG)"
+    url: "https://www.sgg.gov.ma/textesconsolides.aspx"
+    http_status: 200
+    robots_txt_status: 404
+    notes: "Héberge les textes consolidés en arabe (dont 31_08.pdf daté du 22 mai 2025)."
+  - portal_id: "PORTAL_DGSSI"
+    name: "Direction Générale de la Sécurité des Systèmes d'Information (DGSSI)"
+    url: "https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/"
+    http_status: 200
+    robots_txt_status: null
+    notes: "Héberge le PDF de la loi 31-08 en français (scanné, 25 pages) ; sous-pages de détail parfois redirigées vers HTTP port 80 (timeout)."
+  - portal_id: "PORTAL_EMPLOI"
+    name: "Ministère de l'Inclusion économique, de la Petite entreprise, de l'Emploi et des Compétences"
+    url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    http_status: 200
+    robots_txt_status: null
+    notes: "Héberge directement les PDFs en français des décrets d'application du Code du travail."
+  - portal_id: "PORTAL_MCINET"
+    name: "Ministère de l'Industrie et du Commerce"
+    url: "https://www.mcinet.gov.ma/fr/content/protection-du-consommateur"
+    http_status: 200
+    robots_txt_status: null
+    notes: "Page informative sur la protection du consommateur ; portail khidmat-almostahlik.ma inaccessible (timeout)."
+
+documents:
+  # ============================================================================
+  # DOMAINE 1 : DROIT DU TRAVAIL (labor_law)
+  # ============================================================================
+  - document_id: "LAB_LAW_65_99"
+    title: "Loi n° 65-99 relative au Code du travail (Version consolidée au 26 octobre 2011)"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir n° 1-03-194 du 14 rejeb 1424 (11 septembre 2003) portant promulgation de la loi n° 65-99"
+    document_type: "consolidated_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère de la Justice (Portail Adala)"
+    promulgation_date: "2003-09-11"
+    publication_date: "2004-05-06"
+    consolidation_date: "2011-10-26"
+    official_bulletin_reference: "Bulletin Officiel n° 5210 du 6 mai 2004 (modifié par BO n° 5522 et BO n° 5989 bis)"
+    source_page_url: "https://adala.justice.gov.ma/fr"
+    download_url: "https://adala.justice.gov.ma/api/uploads/2024/04/30/code%20du%20travail-1714463246806.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "consolidated_unverified_latest"
+    reuse_status: "public_official_no_robots"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié (HTTP 200, application/pdf, %PDF-1.5, 1 515 526 octets). 201 pages, 201/201 pages textuelles (347 517 caractères), complet jusqu'à l'article 589. Intègre Dahir 1.06.233 (2007) et Dahir 1.11.170 (2011). Date d'upload Adala (2024-04-30) ≠ date de consolidation (2011-10-26) ; d'éventuelles modifications post-2011 restent à vérifier."
+    related_document_ids:
+      - "LAB_DEC_2_04_469"
+      - "LAB_DEC_2_04_570"
+      - "LAB_DEC_2_04_513"
+      - "LAB_DEC_2_04_514"
+      - "LAB_DEC_2_04_422"
+      - "LAB_DEC_2_10_183"
+      - "LAB_DEC_2_04_512"
+      - "LAB_DEC_2_04_569"
+      - "LAB_LAW_19_12"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_469"
+    title: "Décret n° 2-04-469 relatif au délai de préavis pour la rupture unilatérale du contrat de travail à durée indéterminée"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-469 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-469-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 232 189 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_570"
+    title: "Décret n° 2-04-570 fixant les conditions d'emploi des salariés au-delà de la durée normale de travail"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-570 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-570-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 153 834 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_513"
+    title: "Décret n° 2-04-513 relatif au repos hebdomadaire"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-513 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-513-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 198 716 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_514"
+    title: "Décret n° 2-04-514 fixant le nombre des membres de la commission provinciale chargée d'examiner les demandes de licenciement et de fermeture des entreprises"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-514 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: "2005-01-06"
+    consolidation_date: null
+    official_bulletin_reference: "Bulletin Officiel n° 5280 du 6 janvier 2005"
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-514-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 204 322 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_422"
+    title: "Décret n° 2-04-422 fixant les mentions que doit comporter la carte de travail"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-422 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-422-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 54 124 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_10_183"
+    title: "Décret n° 2-10-183 fixant la liste des travaux auxquels il est interdit d'occuper certaines catégories de personnes"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-10-183 du 9 hija 1431 (16 novembre 2010)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2010-11-16"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-10-183-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 245 119 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_512"
+    title: "Décret n° 2-04-512 relatif aux membres du conseil de médecine de travail et de prévention des risques professionnels"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-512 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n-°-2-04-512-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 163 550 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_DEC_2_04_569"
+    title: "Décret n° 2-04-569 fixant les modalités d'application de l'article 184 de la loi n° 65-99 relative au Code du travail"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-04-569 du 16 kaada 1425 (29 décembre 2004)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère chargé de l'Emploi (emploi.gov.ma)"
+    promulgation_date: "2004-12-29"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://www.emploi.gov.ma/fr/espace-travail/ministere-emploi-legislation-et-reglementations/"
+    download_url: "https://www.emploi.gov.ma/wp-content/uploads/2019/12/Décret-n°-2-04-569-1.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 160 984 octets."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  - document_id: "LAB_LAW_19_12"
+    title: "Loi n° 19-12 fixant les conditions de travail et d'emploi des travailleuses et travailleurs domestiques"
+    legal_domain: "labor_law"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir n° 1-16-121 du 6 kaada 1437 (10 août 2016) portant promulgation de la loi n° 19-12"
+    document_type: "original_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Royaume du Maroc / Bulletin Officiel (SGG)"
+    promulgation_date: "2016-08-10"
+    publication_date: "2017-10-05"
+    consolidation_date: null
+    official_bulletin_reference: "BO n° 6493 du 22 août 2016 (arabe) / BO n° 6610 du 5 octobre 2017 (traduction française)"
+    source_page_url: "https://www.sgg.gov.ma/Legislation.aspx"
+    download_url: null
+    expected_format: "pdf"
+    access_status: "identified_only"
+    version_status: "original_published"
+    reuse_status: "public_official_no_robots"
+    verification_date: "2026-12-14"
+    verification_notes: "Non trouvé sur sgg.gov.ma/textesconsolides.aspx ni dgssi.gov.ma lors de la Phase 2A bis. Conservé comme non vérifié (non bloquant)."
+    related_document_ids:
+      - "LAB_LAW_65_99"
+    approval_status: "pending_human_validation"
+
+  # ============================================================================
+  # DOMAINE 2 : OBLIGATIONS ET CONTRATS (obligations_contracts)
+  # ============================================================================
+  - document_id: "OBL_DOC_1913"
+    title: "Code des Obligations et des Contrats (Dahir du 9 ramadan 1331 / 12 août 1913)"
+    legal_domain: "obligations_contracts"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir du 9 ramadan 1331 (12 août 1913) formant Code des obligations et des contrats"
+    document_type: "consolidated_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Ministère de la Justice (Portail Adala)"
+    promulgation_date: "1913-08-12"
+    publication_date: null
+    consolidation_date: null
+    official_bulletin_reference: null
+    source_page_url: "https://adala.justice.gov.ma/fr"
+    download_url: "https://adala.justice.gov.ma/api/uploads/2024/02/28/Code%20des%20Obligations%20et%20des%20Contrats_compressed-1709126934943.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "consolidated_unverified_latest"
+    reuse_status: "public_official_no_robots"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié par HTTP HEAD : 200 OK, Content-Type application/pdf, 1 335 386 octets. Date d'upload Adala (2024-02-28) ≠ date de consolidation juridique interne à vérifier en Phase 2B/3."
+    related_document_ids:
+      - "OBL_LAW_53_05"
+      - "OBL_LAW_31_18"
+    approval_status: "pending_human_validation"
+
+  - document_id: "OBL_LAW_53_05"
+    title: "Loi n° 53-05 relative à l'échange électronique de données juridiques"
+    legal_domain: "obligations_contracts"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir n° 1-07-129 du 19 kaada 1428 (30 novembre 2007) portant promulgation de la loi n° 53-05"
+    document_type: "amending_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Royaume du Maroc / Bulletin Officiel (SGG) / DGSSI"
+    promulgation_date: "2007-11-30"
+    publication_date: "2007-12-06"
+    consolidation_date: null
+    official_bulletin_reference: "Bulletin Officiel n° 5584 du 6 décembre 2007"
+    source_page_url: "https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/"
+    download_url: null
+    expected_format: "pdf"
+    access_status: "identified_only"
+    version_status: "amending_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Page listée sur dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/, mais la sous-page de détail redirige vers HTTP port 80 (timeout). URL PDF directe non récupérée (non bloquant)."
+    related_document_ids:
+      - "OBL_DOC_1913"
+    approval_status: "pending_human_validation"
+
+  - document_id: "OBL_LAW_31_18"
+    title: "Loi n° 31-18 modifiant et complétant le Dahir du 9 ramadan 1331 (12 août 1913) formant Code des obligations et des contrats"
+    legal_domain: "obligations_contracts"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir portant promulgation de la loi n° 31-18 du 9 août 2019"
+    document_type: "amending_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Royaume du Maroc / Bulletin Officiel (SGG)"
+    promulgation_date: "2019-08-09"
+    publication_date: "2019-08-26"
+    consolidation_date: null
+    official_bulletin_reference: "Bulletin Officiel n° 6807 du 26 août 2019"
+    source_page_url: "https://www.sgg.gov.ma/Legislation.aspx"
+    download_url: null
+    expected_format: "pdf"
+    access_status: "identified_only"
+    version_status: "amending_published"
+    reuse_status: "public_official_no_robots"
+    verification_date: "2026-12-14"
+    verification_notes: "Non trouvé sur sgg.gov.ma/textesconsolides.aspx lors de la Phase 2A bis. Conservé comme non vérifié (non bloquant)."
+    related_document_ids:
+      - "OBL_DOC_1913"
+    approval_status: "pending_human_validation"
+
+  # ============================================================================
+  # DOMAINE 3 : PROTECTION DU CONSOMMATEUR (consumer_protection)
+  # ============================================================================
+  - document_id: "CON_LAW_31_08"
+    title: "Loi n° 31-08 édictant des mesures de protection du consommateur"
+    legal_domain: "consumer_protection"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Dahir n° 1-11-03 du 14 rabii I 1432 (18 février 2011) portant promulgation de la loi n° 31-08"
+    document_type: "original_text"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Direction Générale de la Sécurité des Systèmes d'Information (DGSSI)"
+    promulgation_date: "2011-02-18"
+    publication_date: "2011-04-07"
+    consolidation_date: null
+    official_bulletin_reference: "Bulletin Officiel n° 5932 du 7 avril 2011"
+    source_page_url: "https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/"
+    download_url: "https://dgssi.gov.ma/sites/default/files/legislative/brochure/2023-07/loi%2031-08.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "original_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié (HTTP 200, application/pdf, %PDF-1.5, 1 582 793 octets, 25 pages). ATTENTION : 0/25 pages textuelles (PDF scanné/image) — nécessite OCR en Phase 3 pour vérifier l'intégralité du texte et d'éventuelles modifications. Comparer avec CON_LAW_31_08_AR_REF (consolidé 2025-05-22)."
+    related_document_ids:
+      - "CON_DEC_2_12_503"
+      - "CON_LAW_31_08_AR_REF"
+    approval_status: "pending_human_validation"
+
+  - document_id: "CON_DEC_2_12_503"
+    title: "Décret n° 2-12-503 pris pour l'application de certaines dispositions de la loi n° 31-08 édictant des mesures de protection du consommateur"
+    legal_domain: "consumer_protection"
+    corpus_scope: "initial_fr_corpus"
+    legal_reference: "Décret n° 2-12-503 du 4 kaada 1434 (11 septembre 2013)"
+    document_type: "implementing_decree"
+    language: "fr"
+    country: "Maroc"
+    issuing_authority: "Royaume du Maroc / Bulletin Officiel (SGG) / MCINET"
+    promulgation_date: "2013-09-11"
+    publication_date: "2013-10-03"
+    consolidation_date: null
+    official_bulletin_reference: "Bulletin Officiel n° 6192 du 3 octobre 2013"
+    source_page_url: "https://www.mcinet.gov.ma/fr/content/protection-du-consommateur"
+    download_url: null
+    expected_format: "pdf"
+    access_status: "identified_only"
+    version_status: "decree_published"
+    reuse_status: "public_official_unverified_terms"
+    verification_date: "2026-12-14"
+    verification_notes: "Non trouvé sur sgg.gov.ma/textesconsolides.aspx ni dgssi.gov.ma lors de la Phase 2A bis. Conservé comme non vérifié (non bloquant)."
+    related_document_ids:
+      - "CON_LAW_31_08"
+    approval_status: "pending_human_validation"
+
+  # ============================================================================
+  # RÉFÉRENCE COMPLÉMENTAIRE HORS CORPUS FRANÇAIS (contrôle des modifications)
+  # ============================================================================
+  - document_id: "CON_LAW_31_08_AR_REF"
+    title: "Loi n° 31-08 édictant des mesures de protection du consommateur (Version consolidée en arabe — Référence de contrôle)"
+    legal_domain: "consumer_protection"
+    corpus_scope: "external_reference_only"
+    legal_reference: "Dahir n° 1-11-03 du 18 février 2011 portant promulgation de la loi n° 31-08, telle que modifiée et complétée"
+    document_type: "consolidated_text"
+    language: "ar"
+    country: "Maroc"
+    issuing_authority: "Secrétariat Général du Gouvernement (SGG)"
+    promulgation_date: "2011-02-18"
+    publication_date: "2011-04-07"
+    consolidation_date: "2025-05-22"
+    official_bulletin_reference: "Bulletin Officiel n° 5932 du 7 avril 2011 (version consolidée SGG du 22 mai 2025)"
+    source_page_url: "https://www.sgg.gov.ma/textesconsolides.aspx"
+    download_url: "https://www.sgg.gov.ma/Portals/1/textesconsolides/31_08.pdf"
+    expected_format: "pdf"
+    access_status: "verified_pdf"
+    version_status: "consolidated_reference_ar"
+    reuse_status: "public_official_no_robots"
+    verification_date: "2026-12-14"
+    verification_notes: "Vérifié (HTTP 200, application/pdf, %PDF-1.4, 878 022 octets, 61 pages, 61/61 pages textuelles, 92 708 caractères, complet jusqu'à l'article 206). Version consolidée en arabe datée du 22 mai 2025. Hors corpus français initial (référence de contrôle uniquement, aucune traduction automatique)."
+    related_document_ids:
+      - "CON_LAW_31_08"
+    approval_status: "pending_human_validation"

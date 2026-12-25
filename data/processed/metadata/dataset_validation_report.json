@@ -1,0 +1,30 @@
+{
+  "validation_status": "valid",
+  "errors": [],
+  "total_documents": 11,
+  "total_articles_jsonl": 2150,
+  "total_articles_parquet": 2150,
+  "eligible_articles": 1944,
+  "review_required_articles": 206,
+  "supplementary_segments": 274,
+  "articles_by_domain": {
+    "consumer_protection": 206,
+    "labor_law": 628,
+    "obligations_contracts": 1316
+  },
+  "articles_by_document": {
+    "CON_LAW_31_08": 206,
+    "LAB_DEC_2_04_422": 2,
+    "LAB_DEC_2_04_469": 3,
+    "LAB_DEC_2_04_512": 6,
+    "LAB_DEC_2_04_513": 4,
+    "LAB_DEC_2_04_514": 5,
+    "LAB_DEC_2_04_569": 7,
+    "LAB_DEC_2_04_570": 6,
+    "LAB_DEC_2_10_183": 6,
+    "LAB_LAW_65_99": 589,
+    "OBL_DOC_1913": 1316
+  },
+  "ocr_leaks_count": 0,
+  "arabic_reference_excluded": true
+}

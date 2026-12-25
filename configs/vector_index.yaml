@@ -1,0 +1,46 @@
+# ==============================================================================
+# Configuration de l'indexation vectorielle FAISS — Phase 5D (LegalMind AI)
+# ==============================================================================
+
+vector_index:
+  version: "1.0.0"
+  index_type: "IndexFlatIP"
+  metric: "cosine_similarity_via_inner_product"
+  normalization: "l2_float32"
+  norm_tolerance: 1.0e-5
+  score_tolerance_vs_numpy: 1.0e-5
+  omp_num_threads: 4
+
+  paths:
+    embeddings_dir: "artifacts/embeddings/embeddings"
+    embeddings_metadata_dir: "artifacts/embeddings/metadata"
+    embedding_manifest: "artifacts/embeddings/metadata/embedding_manifest.json"
+    canonical_chunks: "artifacts/embeddings/metadata/canonical_chunks.jsonl"
+    row_mapping_source: "artifacts/embeddings/metadata/embedding_row_mapping.jsonl"
+    eligible_parquet: "data/processed/subsets/retrieval_eligible.parquet"
+    indexes_dir: "artifacts/indexes"
+    index_row_mapping: "artifacts/indexes/index_row_mapping.jsonl"
+    faiss_index_manifest: "artifacts/indexes/faiss_index_manifest.json"
+
+  benchmark:
+    num_queries: 30
+    warmup_queries: 5
+    top_k_values: [1, 3, 5, 10]
+    seed: 42
+
+  indexes:
+    multilingual_e5_small:
+      npy_file: "multilingual_e5_small.npy"
+      faiss_file: "multilingual_e5_small.faiss"
+      expected_dim: 384
+      expected_vectors: 1977
+    multilingual_e5_base:
+      npy_file: "multilingual_e5_base.npy"
+      faiss_file: "multilingual_e5_base.faiss"
+      expected_dim: 768
+      expected_vectors: 1977
+    bge_m3:
+      npy_file: "bge_m3.npy"
+      faiss_file: "bge_m3.faiss"
+      expected_dim: 1024
+      expected_vectors: 1977

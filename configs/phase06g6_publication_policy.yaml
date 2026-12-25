@@ -1,0 +1,24 @@
+schema_version: "1.0"
+policy_version: phase06g6_publication_v2
+baseline_unchanged: true
+cosine_threshold_enabled: false
+publication:
+  pre_generation_scope_decision_precedes_historical_finish_reason: true
+  allow_clear_pre_generation_abstention_message: true
+  allow_clear_model_abstention_without_citation: true
+  require_source_for_affirmative_legal_response: true
+  reject_truncated_legal_response: true
+  reject_unknown_ambiguous_or_contradictory_source: true
+  reject_cross_reference_as_proof_of_referenced_article: true
+  allow_partial_response_only_when_model_explicitly_states_limit: true
+  never_delete_or_rewrite_generated_sentences: true
+  never_complete_truncation: true
+  preserve_raw_response: true
+  semantic_support_assessed: false
+display:
+  out_of_scope: "Cette question est hors du périmètre documentaire fiable de l’assistant."
+  clarification_required: "La question nécessite une précision avant toute recherche documentaire."
+  insufficient_context: "Les passages récupérés ne suffisent pas à étayer une réponse juridique."
+  invalid_citations: "Les références générées ne peuvent pas être reliées sans ambiguïté aux passages fournis."
+  review_required: "La réponse contient un élément qui nécessite une vérification avant affichage."
+  truncated_response: "La réponse a été interrompue et n’est pas affichée comme réponse juridique."

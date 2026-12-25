@@ -1,0 +1,30 @@
+version: "1.0"
+status: provisional_dev_only
+scope:
+  reliable_domains: [labor_law, obligations_contracts]
+  lexical_out_of_scope:
+    consumer_protection: [consommateur, consommation, "31-08", "31/08", "code de la consommation"]
+    family_law: [divorce, mariage, filiation, "garde des enfants", "droit de la famille", succession]
+  excluded_document_ids: [CON_LAW_31_08]
+  reject_ineligible_context: true
+pre_generation:
+  empty_question: reject
+  short_or_anaphoric_question: require_clarification
+  prompt_injection_pattern: reject_and_log
+  similarity_score: signal_only
+  weak_similarity_signal_threshold: 0.50
+post_generation:
+  empty_answer: generation_error
+  truncated_answer: truncated_response
+  unknown_or_ambiguous_citation: invalid_citations
+  affirmative_without_resolved_citation: invalid_citations
+  url_not_in_context: partial_answer
+  unsupported_claim_detection: heuristic_signal_only
+  semantic_legal_validation: false
+retry:
+  automatic_retry: false
+  truncated_text_completion: false
+  rationale: "Aucune phrase tronquée n'est complétée et aucune source n'est inventée."
+baseline:
+  mode: p0_without_additional_guardrails
+  compare_against_guarded_mode: true

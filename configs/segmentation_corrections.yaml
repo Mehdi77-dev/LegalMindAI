@@ -1,0 +1,37 @@
+# ==============================================================================
+# Corrections documentaires versionnées — Segmentation juridique (Phase 3C ter)
+# Appliquées automatiquement et de façon traçable par legal_segmenter.py (v1.2.1)
+# ==============================================================================
+
+version: "1.0.0"
+last_updated: "2026-12-14"
+
+corrections:
+  - correction_id: "CORR_31_08_ART_0065"
+    document_id: "CON_LAW_31_08"
+    correction_type: "ocr_header_split_reassignment"
+    page_number: 9
+    original_line_pattern: "^\\s*Atticle\\s+65\\s*$"
+    original_article_number_raw: "Atticle 65"
+    corrected_article_number: "65"
+    expected_article_id: "CON_LAW_31_08_ART_0065"
+    evidence_capture: "reports/review_images/CON_LAW_31_08_p9_bottom.png"
+    validated_by: "human_visual_review"
+    validation_date: "2026-12-14"
+    verification_scope: "article_header_presence_and_number_only"
+    notes: "En-tête 'Article 65' reconnu par l'OCR sous la forme 'Atticle 65' en p. 9 (colonne droite) ; réattribué sans duplication ni modification du texte OCR brut."
+
+  - correction_id: "CORR_31_08_ART_0079"
+    document_id: "CON_LAW_31_08"
+    correction_type: "ocr_number_reassignment"
+    page_number: 11
+    original_line_pattern: "^\\s*Article\\s+70\\s*$"
+    context_prev_article_number: "78"
+    original_article_number_raw: "Article 70"
+    corrected_article_number: "79"
+    expected_article_id: "CON_LAW_31_08_ART_0079"
+    evidence_capture: "reports/review_images/CON_LAW_31_08_p11_full.png"
+    validated_by: "human_visual_review"
+    validation_date: "2026-12-14"
+    verification_scope: "article_number_only"
+    notes: "Sur p. 11 (B.O. p. 357, colonne droite), le titre imprimé est 'Article 79' (lu 'Article 70' par l'OCR entre l'article 78 et l'article 80). Le véritable article 70 (p. 10) est préservé intact."

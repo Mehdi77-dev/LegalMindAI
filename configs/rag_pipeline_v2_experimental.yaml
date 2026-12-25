@@ -1,0 +1,112 @@
+schema_version: "1.0"
+profile_id: legalmind_rag_v2_experimental_phase06g2
+status: prepared_not_experimentally_validated
+baseline_profile: configs/operational_rag.yaml
+baseline_config_sha256:
+  configs/operational_rag.yaml: f0522903e7e5f411962b221c39f321f5426ea60859f28140e47f79c66e64de51
+  configs/rag_pipeline.yaml: 08d9bba1f0751056d5f38d1e06e936e88ded393b3ffd85d23877e8c981a3a145
+  configs/legal_prompts.yaml: 46a288dffdcb0dd2f1bbfb60ac22045235c4f374d94aaed05bd6f3ec3bcfc778
+  configs/guardrails.yaml: 357d6b63cc0bc609c1c3261e8e555e4ab75f76a80f47dba50ff18400ed6f606b
+  configs/selected_retriever.yaml: d7561249f5b6d1fe45fcb0bd9981cc691560b493400050cc0c7afe8d9a6eee9e
+  configs/selected_generator.yaml: ec55e2cd85108b78e71f1ac6fc64a3b0bf693cd3b9c34414d326581231ab831c
+baseline_code_sha256:
+  src/generation/rag_pipeline.py: f7c65a4d614777996e029ac256387c1bddc8c3925efd08233a40a007d21ed310
+  src/generation/rag_service.py: 4533223cf790773db6c331dd7e06692d85e94bfda6e272f6bd1588842fb8ecec
+  src/generation/guardrails.py: 25c1c1b0118c983c6e39456709b8b2a3ee0070f1e902d900cc33e0c88c213221
+  src/generation/citation_validation.py: 434584c6e39ac4b2a387b2b4987c0fbf632431f47fd179d39d9eb3d5a4703db6
+  src/generation/legal_prompts.py: 3a59d97d61a645bb8a2d15dc19567b2886d94c639655f846ddad3998ba3f0a8a
+retrieval:
+  reuse_selected_retriever: configs/selected_retriever.yaml
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dataset_version: 1.1.0-candidate
+  index_type: IndexFlatIP
+  dimension: 1024
+  max_parent_articles: 5
+  max_passages_per_parent: 2
+  normalization: l2_float32
+  artifact_sha256:
+    index: 1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df
+    row_mapping: d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce
+    canonical_chunks: 97d1d9f32bda502ee4b1e7c07bd80b6d705c19e2b8a90eb2622bbce8cd1d584e
+generator:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  precision: fp16
+  device: Google Colab GPU only
+  do_sample: false
+  attention_mask: explicit
+  input_budget_tokens: 2048
+  tokenizer_chat_template: required
+  no_retry_by_default: true
+context_contract:
+  implementation: src/generation/context_v2_experimental.py
+  baseline_renderer: render_context_phase06f_compatible
+  experimental_renderer: render_context_v2
+  parent_grouped: true
+  stable_article_source_id: "SRC:{article_id}"
+  stable_passage_id: "PASS:{chunk_id}"
+  canonical_text: preserve_verbatim
+  metadata_separate_from_normative_text: true
+  editorial_classification: use_only_explicit_trusted_metadata; otherwise_not_classified
+  duplicate_chunk_policy: exact_duplicate_excluded_with_reason; conflicting_duplicate_fails
+  all_conditions_share_identical_passage_ids: true
+  common_subset_fits_every_renderer_and_tokenizer: true
+  baseline_rerun_uses_same_fixed_evidence_subset: true
+  historical_phase06f_outputs_are_not_overwritten: true
+  token_budget_measurement: exact_full_chat_template_per_variant
+  exclusions_logged_with_reason: true
+prompts:
+  baseline_config_preserved: configs/legal_prompts.yaml
+  experimental_config: configs/legal_prompts_v2_experimental.yaml
+  p0_reused: true
+  p3: legal_grounded_compact_v3
+citation_validation:
+  implementation: src/generation/citation_validation_v2_experimental.py
+  marker: "[[SOURCE:SRC:{article_id}]]"
+  resolve_only_from_supplied_context: true
+  separate_article_number_from_law_number: true
+  unknown_or_ambiguous: reject
+  deterministic_numeric_repair: unique_explicit_article_number_plus_explicit_matching_document_title_or_id
+  deterministic_numeric_repair_enabled_in_G4: true
+  repair_changes_raw_answer: false
+  semantic_support_assessed: false
+guardrails:
+  implementation: src/generation/guardrails_v2_experimental.py
+  reuse_baseline_scope_and_injection_checks: true
+  cosine_threshold: 0.55
+  cosine_threshold_enabled: false
+  classify_truncation_before_publication: true
+  retry: disabled
+  semantic_or_legal_guarantee: false
+experiment:
+  split: dev_only
+  question_count: 8
+  annotation_labels_sent_to_model: false
+  test_questions_included: false
+  no_generation_performed: true
+  per_condition_max_new_tokens_overrides_prompt_default: true
+  all_non_output_parameters_fixed: true
+  conditions:
+    G0: {context: phase06f_baseline, renderer: render_context_phase06f_compatible, prompt: P0, guardrails: disabled_phase06f_rag_baseline, max_new_tokens: 256}
+    G1: {context: phase06f_baseline, renderer: render_context_phase06f_compatible, prompt: P0, guardrails: disabled_phase06f_rag_baseline, max_new_tokens: 512}
+    G2: {context: parent_grouped_v2, renderer: render_context_v2, prompt: P0, guardrails: disabled_phase06f_rag_baseline, max_new_tokens: 512}
+    G3: {context: parent_grouped_v2, renderer: render_context_v2, prompt: P3, guardrails: disabled_phase06f_rag_baseline, max_new_tokens: 512}
+    G4: {context: parent_grouped_v2, renderer: render_context_v2, prompt: P3, guardrails: experimental_guardrails_v2, max_new_tokens: 512}
+  sequential_contrasts:
+    G0_vs_G1: output_token_limit_only
+    G1_vs_G2: context_rendering_only
+    G2_vs_G3: system_prompt_only
+    G3_vs_G4: post_generation_controls_only
+  controls:
+    same_model_revision_precision_and_decoding: true
+    same_retrieved_candidates: true
+    common_selected_passage_ids_across_all_conditions: true
+    phase06f_baseline_renderer_replayed_on_common_evidence_subset: true
+    common_input_token_budget: 2048
+    log_exact_input_tokens_by_condition: true
+    randomize_condition_order_per_question: planned
+  limitations:
+    - "Context budget equality is enforced in tokenizer counts; the serialized inputs differ by design."
+    - "P3 and G4 have not been executed or experimentally validated."
+    - "Structural citation validity does not establish semantic or legal support."

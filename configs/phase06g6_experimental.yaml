@@ -1,0 +1,14 @@
+schema_version: "1.0"
+experiment_id: phase06g6_policy_reassessment_dev_archives
+status: experimental_retroactive_only
+scope_policy: configs/corpus_scope_phase06g6.yaml
+publication_policy: configs/phase06g6_publication_policy.yaml
+publication_policy_version: phase06g6_publication_v2
+guardrail_implementation: src/generation/guardrails_v3_experimental.py
+publication_implementation: src/generation/publication_contract_v2_experimental.py
+citation_mention_implementation: src/generation/citation_evidence_v3_experimental.py
+baseline_configuration_preserved: true
+model_or_generation: none
+cosine_threshold_enabled: false
+labels_used_for_inference_decision: false
+test_split_accessed: false

@@ -1,0 +1,438 @@
+{
+  "$defs": {
+    "DocumentaryCorrectionRef": {
+      "additionalProperties": false,
+      "description": "Référence traçable vers une correction documentaire versionnée.",
+      "properties": {
+        "correction_id": {
+          "minLength": 1,
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "correction_type": {
+          "minLength": 1,
+          "title": "Correction Type",
+          "type": "string"
+        },
+        "evidence_capture": {
+          "minLength": 1,
+          "title": "Evidence Capture",
+          "type": "string"
+        },
+        "validation_date": {
+          "minLength": 1,
+          "title": "Validation Date",
+          "type": "string"
+        },
+        "verification_scope": {
+          "minLength": 1,
+          "title": "Verification Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correction_id",
+        "correction_type",
+        "evidence_capture",
+        "validation_date",
+        "verification_scope"
+      ],
+      "title": "DocumentaryCorrectionRef",
+      "type": "object"
+    },
+    "SourceFragment": {
+      "additionalProperties": false,
+      "description": "Fragment source d'un article sur une page donnée.",
+      "properties": {
+        "page_id": {
+          "minLength": 1,
+          "title": "Page Id",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "line_count": {
+          "minimum": 1,
+          "title": "Line Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page_id",
+        "page_number",
+        "line_count"
+      ],
+      "title": "SourceFragment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Enregistrement standardisé d'un article juridique dans le dataset final.",
+  "properties": {
+    "article_id": {
+      "minLength": 1,
+      "title": "Article Id",
+      "type": "string"
+    },
+    "document_id": {
+      "minLength": 1,
+      "title": "Document Id",
+      "type": "string"
+    },
+    "legal_reference": {
+      "minLength": 1,
+      "title": "Legal Reference",
+      "type": "string"
+    },
+    "document_type": {
+      "enum": [
+        "original_text",
+        "consolidated_text",
+        "amending_text",
+        "implementing_decree"
+      ],
+      "title": "Document Type",
+      "type": "string"
+    },
+    "document_title": {
+      "minLength": 1,
+      "title": "Document Title",
+      "type": "string"
+    },
+    "legal_domain": {
+      "enum": [
+        "labor_law",
+        "obligations_contracts",
+        "consumer_protection"
+      ],
+      "title": "Legal Domain",
+      "type": "string"
+    },
+    "country": {
+      "minLength": 1,
+      "title": "Country",
+      "type": "string"
+    },
+    "language": {
+      "const": "fr",
+      "title": "Language",
+      "type": "string"
+    },
+    "corpus_scope": {
+      "const": "initial_fr_corpus",
+      "title": "Corpus Scope",
+      "type": "string"
+    },
+    "article_number": {
+      "minLength": 1,
+      "title": "Article Number",
+      "type": "string"
+    },
+    "article_number_raw": {
+      "minLength": 1,
+      "title": "Article Number Raw",
+      "type": "string"
+    },
+    "article_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Article Title"
+    },
+    "book": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Book"
+    },
+    "part": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Part"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "chapter": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chapter"
+    },
+    "section": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Section"
+    },
+    "subsection": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subsection"
+    },
+    "raw_article_text": {
+      "minLength": 1,
+      "title": "Raw Article Text",
+      "type": "string"
+    },
+    "cleaned_article_text": {
+      "minLength": 1,
+      "title": "Cleaned Article Text",
+      "type": "string"
+    },
+    "character_count": {
+      "minimum": 1,
+      "title": "Character Count",
+      "type": "integer"
+    },
+    "word_count": {
+      "minimum": 1,
+      "title": "Word Count",
+      "type": "integer"
+    },
+    "source_url": {
+      "minLength": 1,
+      "title": "Source Url",
+      "type": "string"
+    },
+    "source_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "source_relative_path": {
+      "minLength": 1,
+      "title": "Source Relative Path",
+      "type": "string"
+    },
+    "page_start": {
+      "minimum": 1,
+      "title": "Page Start",
+      "type": "integer"
+    },
+    "page_end": {
+      "minimum": 1,
+      "title": "Page End",
+      "type": "integer"
+    },
+    "source_page_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Page Ids",
+      "type": "array"
+    },
+    "source_fragments": {
+      "items": {
+        "$ref": "#/$defs/SourceFragment"
+      },
+      "minItems": 1,
+      "title": "Source Fragments",
+      "type": "array"
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date"
+    },
+    "consolidation_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Consolidation Date"
+    },
+    "version_status": {
+      "minLength": 1,
+      "title": "Version Status",
+      "type": "string"
+    },
+    "extraction_method": {
+      "enum": [
+        "pymupdf_text_dict",
+        "tesseract_ocr_colab"
+      ],
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "segmentation_status": {
+      "enum": [
+        "single_page",
+        "multipage"
+      ],
+      "title": "Segmentation Status",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "native_text",
+        "ocr_review_required",
+        "human_verified"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "human_review_required": {
+      "title": "Human Review Required",
+      "type": "boolean"
+    },
+    "ocr_quality_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ocr Quality Flags",
+      "type": "array"
+    },
+    "quality_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "eligible_for_reliable_retrieval": {
+      "title": "Eligible For Reliable Retrieval",
+      "type": "boolean"
+    },
+    "retrieval_exclusion_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Retrieval Exclusion Reasons",
+      "type": "array"
+    },
+    "legal_currency_status": {
+      "minLength": 1,
+      "title": "Legal Currency Status",
+      "type": "string"
+    },
+    "segmentation_pipeline_version": {
+      "minLength": 1,
+      "title": "Segmentation Pipeline Version",
+      "type": "string"
+    },
+    "dataset_schema_version": {
+      "minLength": 1,
+      "title": "Dataset Schema Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "minLength": 1,
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "processed_at_utc": {
+      "minLength": 1,
+      "title": "Processed At Utc",
+      "type": "string"
+    },
+    "documentary_corrections": {
+      "items": {
+        "$ref": "#/$defs/DocumentaryCorrectionRef"
+      },
+      "title": "Documentary Corrections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "article_id",
+    "document_id",
+    "legal_reference",
+    "document_type",
+    "document_title",
+    "legal_domain",
+    "country",
+    "language",
+    "corpus_scope",
+    "article_number",
+    "article_number_raw",
+    "raw_article_text",
+    "cleaned_article_text",
+    "character_count",
+    "word_count",
+    "source_url",
+    "source_sha256",
+    "source_relative_path",
+    "page_start",
+    "page_end",
+    "source_page_ids",
+    "source_fragments",
+    "version_status",
+    "extraction_method",
+    "segmentation_status",
+    "verification_status",
+    "human_review_required",
+    "eligible_for_reliable_retrieval",
+    "legal_currency_status",
+    "segmentation_pipeline_version",
+    "dataset_schema_version",
+    "dataset_version",
+    "processed_at_utc"
+  ],
+  "title": "LegalArticleRecord",
+  "type": "object"
+}

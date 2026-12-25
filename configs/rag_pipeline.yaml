@@ -1,0 +1,37 @@
+pipeline_version: 1
+dataset_version: 1.1.0-candidate
+retriever:
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  dimension: 1024
+  index_type: IndexFlatIP
+  normalize_query_l2_float32: true
+  max_parent_articles: 5
+  max_passages_per_parent: 2
+generator:
+  primary_model_id: Qwen/Qwen2.5-3B-Instruct
+  primary_revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  fallback_model_id: Qwen/Qwen2.5-1.5B-Instruct
+  fallback_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  precision: fp16
+  do_sample: false
+  max_new_tokens: 256
+  experimental_max_new_tokens: [384, 512]
+  prompt:
+    config: configs/legal_prompts.yaml
+    selected_variant: P0
+    selection_status: provisional_selected_on_dev
+    selection_basis: reports/generation/phase06d/phase06d_quantitative_summary.csv
+context:
+  input_budget_tokens: 2048
+  passage_policy: keep_complete_passage_or_exclude_with_reason
+security:
+  exclude_ocr_articles: true
+  include_evaluation_annotations: false
+  include_test_questions: false
+guardrails:
+  profile: baseline_p0
+  enabled: false
+  config: configs/guardrails.yaml
+  provisional_profile: guarded_dev_provisional
+  automatic_retry: false

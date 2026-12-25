@@ -1,0 +1,54 @@
+# ==============================================================================
+# Révisions immuables des modèles d'embedding — LegalMind AI
+# Vérifiées directement via https://huggingface.co/api/models/<model_id>
+# ==============================================================================
+
+model_revisions:
+  schema_version: "1.0.0"
+  date_de_verification: "2026-12-21"
+
+  models:
+    multilingual_e5_small:
+      model_id: "intfloat/multilingual-e5-small"
+      commit_hash: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      tokenizer_revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      source_url: "https://huggingface.co/intfloat/multilingual-e5-small"
+      date_de_verification: "2026-12-21"
+      last_modified_hf: "2026-04-02T02:16:05.000Z"
+      pooling: "mean"
+      normalisation: "l2_float32"
+      prefixes:
+        query: "query: "
+        passage: "passage: "
+      dimension: 384
+      max_seq_length_tokens: 512
+
+    multilingual_e5_base:
+      model_id: "intfloat/multilingual-e5-base"
+      commit_hash: "d128750597153bb5987e10b1c3493a34e5a4502a"
+      tokenizer_revision: "d128750597153bb5987e10b1c3493a34e5a4502a"
+      source_url: "https://huggingface.co/intfloat/multilingual-e5-base"
+      date_de_verification: "2026-12-21"
+      last_modified_hf: "2026-04-02T02:13:31.000Z"
+      pooling: "mean"
+      normalisation: "l2_float32"
+      prefixes:
+        query: "query: "
+        passage: "passage: "
+      dimension: 768
+      max_seq_length_tokens: 512
+
+    bge_m3:
+      model_id: "BAAI/bge-m3"
+      commit_hash: "5617a9f61b028005a4858fdac845db406aefb181"
+      tokenizer_revision: "5617a9f61b028005a4858fdac845db406aefb181"
+      source_url: "https://huggingface.co/BAAI/bge-m3"
+      date_de_verification: "2026-12-21"
+      last_modified_hf: "2024-07-03T14:50:10.000Z"
+      pooling: "cls"
+      normalisation: "l2_float32"
+      prefixes:
+        query: ""
+        passage: ""
+      dimension: 1024
+      max_seq_length_tokens: 8192

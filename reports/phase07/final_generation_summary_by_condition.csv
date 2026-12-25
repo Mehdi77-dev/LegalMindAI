@@ -1,0 +1,4 @@
+﻿"condition","records","generation_attempted","generation_succeeded_nonempty","pre_generation_blocks","technical_errors","truncated_attempts","output_tokens_n","output_tokens_mean","generation_latency_n","generation_latency_mean_ms","generation_latency_median_ms","generation_latency_p95_nearest_rank_ms","publication_allowed_records","citation_audit_records","records_with_resolved_sources","resolved_references","unresolved_or_ambiguous_mentions"
+"llm_only","36","36","36","0","0","2","36","274.47222222222223","36","11462.502294833372","11006.788202000052","20229.18958399987","36","0","0","0","0"
+"rag_baseline","36","36","36","0","0","2","36","268.1388888888889","36","12002.10388988886","10935.92806699985","22723.897963000127","36","36","32","55","1"
+"rag_guarded","36","33","33","3","0","2","33","255.6060606060606","33","11390.17994284848","10514.698836000207","22104.513532000055","36","33","29","52","0"

@@ -1,0 +1,7 @@
+# Fermeture locale du préparateur 74, du test ciblé et de son import isolé.
+# Aucun Transformer, PyTorch ou poids de modèle n'est nécessaire sur Windows.
+# Bornes alignées sur requirements.txt ; Python 3.11 est la version de référence.
+faiss-cpu>=1.10.0
+numpy>=1.25.0
+PyYAML>=6.0.1
+pytest>=8.0.0,<10

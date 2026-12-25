@@ -1,0 +1,51 @@
+# Configuration générale du projet LegalMind AI
+project:
+  name: "LegalMind AI"
+  version: "0.1.0"
+  country: "Maroc"
+  initial_language: "fr"
+  seed: 42
+  academic_context: "Projet de 5ème année d'ingénierie en IA & Data — EMSI Marrakech (Module IA générative textuelle)"
+
+paths:
+  data:
+    root: "data"
+    raw: "data/raw"
+    interim: "data/interim"
+    processed: "data/processed"
+    evaluation: "data/evaluation"
+  notebooks: "notebooks"
+  src:
+    root: "src"
+    ingestion: "src/ingestion"
+    preprocessing: "src/preprocessing"
+    retrieval: "src/retrieval"
+    generation: "src/generation"
+    evaluation: "src/evaluation"
+  scripts: "scripts"
+  configs: "configs"
+  artifacts:
+    root: "artifacts"
+    indexes: "artifacts/indexes"
+    models: "artifacts/models"
+  backend: "backend"
+  frontend: "frontend"
+  tests: "tests"
+  reports: "reports"
+  docs: "docs"
+
+legal_domains:
+  initial:
+    - id: "labor_law"
+      label: "Droit du travail"
+    - id: "obligations_contracts"
+      label: "Obligations et contrats"
+    - id: "consumer_protection"
+      label: "Protection du consommateur"
+
+hardware_constraints:
+  os: "Windows"
+  ram_gb: 8
+  gpu: "NVIDIA GTX 1650 Ti (4 Go VRAM)"
+  local_heavy_training: false
+  cloud_training_platform: "Google Colab"

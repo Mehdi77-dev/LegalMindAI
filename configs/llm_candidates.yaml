@@ -1,0 +1,78 @@
+study_status: phase06A_validated_phase06B_pilot_prepared
+downloaded_or_executed: false
+intended_use: non-commercial academic research prototype
+retriever_reference:
+  config: configs/selected_retriever.yaml
+  model_id: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  index_path: artifacts/versions/indexes_v1.1.0_candidate/bge_m3.faiss
+  dataset_version: 1.1.0-candidate
+models:
+  - id: Qwen/Qwen2.5-3B-Instruct
+    role: primary_provisional
+    revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+    parameters: 3.09B
+    architecture: dense_decoder_only_Qwen2_RoPE_SwiGLU_RMSNorm_GQA
+    context_tokens: 32768
+    max_generation_tokens_card: 8192
+    license: Qwen Research License
+    license_review_required: true
+    license_terms_summary: research_or_evaluation_only_non_commercial; commercial_or_unexpressly_permitted_use_requires_separate_permission
+    redistribution_conditions: include_license_and_required_notice; modified_files_need_change_notices
+    prohibited_use: do_not_use_materials_or_outputs_to_improve_another_llm
+    deployment_use: academic_non_commercial_research_pilot_only
+    transformers: supported_model_card_recommends_transformers_4_37_or_newer
+    precision_candidates: [fp16, four_bit_nf4]
+    colab_gpu_plan: T4_fp16_first_with_short_context; use_four_bit_if_runtime_memory_requires
+    colab_cpu_plan: not_primary; slow_and_memory_constrained
+    theoretical_weight_memory_gb_decimal:
+      fp32: 12.36
+      fp16: 6.18
+      four_bit_raw_lower_bound: 1.55
+    notes: KV_cache_quantization_metadata_and_runtime_memory_are_additional
+  - id: Qwen/Qwen2.5-1.5B-Instruct
+    role: lightweight_fallback
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    parameters: 1.54B
+    architecture: dense_decoder_only_Qwen2_RoPE_SwiGLU_RMSNorm_GQA
+    context_tokens: 32768
+    max_generation_tokens_card: 8192
+    license: Apache-2.0
+    license_review_required: standard_notice_and_terms_review
+    transformers: supported_model_card_recommends_transformers_4_37_or_newer
+    precision_candidates: [fp32_cpu, fp16, four_bit_nf4]
+    colab_gpu_plan: T4_fp16_or_four_bit
+    colab_cpu_plan: best_effort_fp32_short_context; measure_ram_and_latency
+    theoretical_weight_memory_gb_decimal:
+      fp32: 6.16
+      fp16: 3.08
+      four_bit_raw_lower_bound: 0.77
+    notes: KV_cache_quantization_metadata_and_runtime_memory_are_additional
+  - id: mistralai/Mistral-7B-Instruct-v0.3
+    role: optional_reference_candidate
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    parameters: 7B
+    architecture: dense_decoder_only_Mistral_v3_tokenizer_function_calling_support
+    context_tokens: 32768
+    license: Apache-2.0
+    license_review_required: standard_notice_and_terms_review
+    transformers: model_card_example_requires_transformers_4_42_or_newer
+    precision_candidates: [fp16, four_bit]
+    colab_gpu_plan: T4_four_bit_only_candidate; fp16_not_recommended_on_T4
+    colab_cpu_plan: not_practical_for_project
+    theoretical_weight_memory_gb_decimal:
+      fp32: 28.0
+      fp16: 14.0
+      four_bit_raw_lower_bound: 3.5
+    official_runtime_memory_reference: Mistral_docs_list_approximately_20_GB_bf16_and_5_GB_fp4
+    deployment_note: Mistral_docs_mark_model_retired_and_recommend_a_newer_model_for_new_integrations
+evaluation:
+  selected_model: null
+  selection_split: dev_only
+  test_access_allowed: false
+  generation_variants: [llm_only, rag, rag_with_refusal_guardrails]
+  temperature: 0
+  max_new_tokens_initial: 256
+  context_budget_initial_tokens: 2048
+  decode: greedy_do_sample_false
+  prompt_revision: must_be_versioned_before_generation_experiment

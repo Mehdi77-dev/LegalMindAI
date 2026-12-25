@@ -1,0 +1,41 @@
+{
+  "dataset_version": "1.1.0-candidate",
+  "embedding_version": "v1.1.0-candidate",
+  "chunk_count": 1999,
+  "indexes": {
+    "multilingual_e5_small": {
+      "dimension": 384,
+      "ntotal": 1999,
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "sha256": "eaf329448a9898264dcc4aa3bcff59cc455c54337dd22e1fa2037bdd8607060a",
+      "size_bytes": 3070509,
+      "faiss_numpy_topk_checks": 120,
+      "search_mean_ms": 0.5149733333333334,
+      "search_p95_ms": 0.6110349999999998,
+      "query_count": 30
+    },
+    "multilingual_e5_base": {
+      "dimension": 768,
+      "ntotal": 1999,
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "sha256": "56a05a16f0fefe7b46b0f5818e760b168ee9d999a4cec9c8c811409e12fc20ad",
+      "size_bytes": 6140973,
+      "faiss_numpy_topk_checks": 120,
+      "search_mean_ms": 0.8296933333333334,
+      "search_p95_ms": 1.1422549999999996,
+      "query_count": 30
+    },
+    "bge_m3": {
+      "dimension": 1024,
+      "ntotal": 1999,
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "sha256": "1f0a7ce86f051065480774136723e0dfdaa02a097924048d4c0590f1bed3b2df",
+      "size_bytes": 8187949,
+      "faiss_numpy_topk_checks": 120,
+      "search_mean_ms": 1.1260800000000002,
+      "search_p95_ms": 1.3315149999999998,
+      "query_count": 30
+    }
+  },
+  "mapping_sha256": "d97a6332487d0bb9384305cc9cf7d97fa14ccbcdb8bd8d48ed0a307beddc37ce"
+}

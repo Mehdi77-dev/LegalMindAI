@@ -1,0 +1,37 @@
+schema_version: "1.0"
+policy_version: legal_corpus_scope_v2_dev_experimental
+corpus_description: >-
+  Corpus marocain disponible pour recherche fiable : Code du travail et droit des
+  obligations et contrats. Les textes OCR de protection du consommateur sont exclus.
+  Le corpus ne couvre pas de manière fiable le droit pénal, fiscal, constitutionnel,
+  de la famille, ni les recours administratifs généraux.
+reliable_domains:
+  labor_law:
+    phrases: ["code du travail", "droit du travail", employeur, salarié, salariée, licenciement, démission, préavis, salaire, sanctions disciplinaires, convention collective]
+  obligations_contracts:
+    phrases: ["code des obligations", "obligations et contrats", créancier, débiteur, obligation, mandat, mandataire, dommages-intérêts, dette, inexécution, prestation, bailleur, locataire]
+out_of_scope_domains:
+  consumer_protection:
+    phrases: ["droit de la consommation", "protection du consommateur", consommateur, consommation, "crédit à la consommation", "code de la consommation", "31-08"]
+  family_law:
+    phrases: ["code de la famille", mariage, divorce, filiation, succession, "garde des enfants", moudawana]
+  criminal_law:
+    phrases: ["droit pénal", "code pénal", vol simple, infraction pénale, peine criminelle, délit pénal]
+  tax_law:
+    phrases: ["droit fiscal", contribuable, impôt, impôts, fiscalité, revenus professionnels, déclaration fiscale]
+  constitutional_law:
+    phrases: [constitution, constitutionnelle, "réviser la constitution", "révision constitutionnelle", référendum constitutionnel]
+  general_administrative_review:
+    phrases: ["recours administratif", "décision administrative individuelle", "contester une décision administrative", "contentieux administratif"]
+shared_terms_not_sufficient_for_scope:
+  - contrat
+  - délai
+  - condition
+  - autorisation
+  - recours
+  - obligation
+negation_window_tokens: 4
+mixed_scope_action: clarification_required
+unclassified_scope_action: continue_with_uncertainty_signal
+similarity_threshold_enabled: false
+labels_or_question_ids_used: false

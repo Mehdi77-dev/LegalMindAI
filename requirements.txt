@@ -1,0 +1,21 @@
+# Dépendances initiales légères — Phase 1 (LegalMind AI)
+# Ne pas inclure de dépendances lourdes (torch, transformers, faiss, etc.) à ce stade.
+
+# Collecte et parsing web/PDF
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pymupdf>=1.24.0
+
+# Manipulation de données et configuration
+pandas>=2.2.0
+python-dotenv>=1.0.0
+pydantic>=2.6.0
+pyyaml>=6.0.1
+
+# Utilitaires, sérialisation, visualisation, indexation vectorielle et tests
+pyarrow>=15.0.0
+matplotlib>=3.8.0
+numpy>=1.25.0
+faiss-cpu>=1.10.0
+tqdm>=4.66.0
+pytest>=8.0.0

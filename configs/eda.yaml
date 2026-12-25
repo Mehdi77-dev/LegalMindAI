@@ -1,0 +1,95 @@
+# ==============================================================================
+# Configuration EDA — Phase 4 (LegalMind AI)
+# ==============================================================================
+
+eda:
+  version: "1.0.0"
+  figure_dpi: 250
+  top_n_terms: 20
+
+  # Paramètres d'analyse de quasi-doublons (légers, sans embeddings)
+  near_duplicates:
+    shingle_size: 5
+    jaccard_threshold: 0.85
+    min_words_for_shingles: 15
+
+  # Seuils exploratoires d'anomalies de longueur
+  length_thresholds:
+    very_short_chars: 50
+    very_long_chars: 5000
+
+  # Hypothèses indicatives de tokenisation pour le français juridique (non exactes)
+  # Remarque : les négations et prépositions juridiques ne sont jamais supprimées du dataset.
+  token_estimation:
+    words_to_tokens_factor: 1.45
+    chars_to_tokens_divisor: 4.0
+    budgets:
+      - 128
+      - 256
+      - 384
+      - 512
+      - 768
+      - 1024
+
+  # Stopwords français utilisés UNIQUEMENT pour les graphiques/fréquences lexicales
+  # (les négations "ne", "pas", "non", "aucun", "sans", "jamais" sont volontairement préservées)
+  french_stopwords_for_lexical_eda:
+    - "a"
+    - "à"
+    - "au"
+    - "aux"
+    - "avec"
+    - "ce"
+    - "ces"
+    - "cette"
+    - "cet"
+    - "comme"
+    - "d"
+    - "dans"
+    - "de"
+    - "des"
+    - "du"
+    - "elle"
+    - "elles"
+    - "en"
+    - "est"
+    - "et"
+    - "être"
+    - "il"
+    - "ils"
+    - "l"
+    - "la"
+    - "le"
+    - "les"
+    - "leur"
+    - "leurs"
+    - "lorsque"
+    - "lui"
+    - "même"
+    - "on"
+    - "ou"
+    - "où"
+    - "par"
+    - "pour"
+    - "qu"
+    - "que"
+    - "quel"
+    - "quelle"
+    - "quelles"
+    - "quels"
+    - "qui"
+    - "s"
+    - "sa"
+    - "se"
+    - "ses"
+    - "si"
+    - "son"
+    - "sont"
+    - "sur"
+    - "tout"
+    - "toute"
+    - "toutes"
+    - "tous"
+    - "un"
+    - "une"
+    - "y"

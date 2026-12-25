@@ -1,0 +1,40 @@
+schema_version: "1.0"
+protocol_id: phase07_retrieval_advanced_dev_v1
+status: preparation_only
+selection_split: dev
+test_access: prohibited_until_separate_authorization
+test_questions_opened: false
+candidate_labels:
+  status: pending
+  allowed_for_dev_diagnostic_only: true
+  included_in_retrieval_or_generation_input: false
+retrieval_baseline:
+  dense: BAAI/bge-m3
+  revision: 5617a9f61b028005a4858fdac845db406aefb181
+  index: FAISS IndexFlatIP
+  corpus_version: 1.1.0-candidate
+  max_parent_articles: 5
+candidate_methods:
+  - dense_baseline
+  - bm25_baseline
+  - reciprocal_rank_fusion
+  - reranker_candidate
+  - query_expansion_candidate
+  - evidence_filter_candidate
+controls:
+  same_dev_questions_and_annotations: true
+  parent_article_deduplication: true
+  ocr_exclusion: true
+  no_model_or_parameter_selection_on_test: true
+  no_test_metrics_during_dev_iteration: true
+reporting:
+  retrieval_metrics: [Recall@1, Recall@3, Recall@5, Recall@10, Precision@1, Precision@3, Precision@5, Precision@10, MRR, nDCG@3, nDCG@5, nDCG@10, HitRate@K]
+  report_unannotated_documents_as_unjudged_not_negative: true
+  report_latency_by_stage: true
+  report_runtime_versions_and_sha256: true
+  report_per_question_and_domain: true
+freeze_conditions_before_test:
+  - human_review_decisions_or_explicit_candidate_annotation_disclosure
+  - protocol_and_metric_versions_frozen
+  - config_prompt_models_and_artifact_sha256_frozen
+  - one_time_test_bundle_excludes_dev_tuning_controls

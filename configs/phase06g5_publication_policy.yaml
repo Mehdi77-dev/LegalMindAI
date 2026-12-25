@@ -1,0 +1,25 @@
+schema_version: "1.0"
+policy_version: phase06g5_publication_policy_v1
+cosine_threshold_enabled: false
+publication_rules:
+  block_generation_error: true
+  block_empty_response: true
+  block_truncated_response: true
+  block_unknown_or_ambiguous_source: true
+  block_document_attribution_contradiction: true
+  block_unresolved_affirmative_legal_claims: true
+  block_partial_answer_without_human_review: true
+  allow_structurally_cited_unverified: true
+  preserve_raw_response_when_blocked: true
+  never_rewrite_or_delete_sentences_to_force_publication: true
+  never_auto_complete_truncation: true
+  never_auto_replace_named_document: true
+  legal_correctness_guaranteed: false
+display:
+  structural_disclaimer: "Les sources ont été résolues structurellement; leur soutien juridique n’a pas été validé sémantiquement. Vérifiez le texte officiel et son actualité."
+  out_of_scope: "Cette question est hors du périmètre documentaire fiable de l’assistant."
+  clarification_required: "La question nécessite une précision avant toute recherche documentaire."
+  insufficient_context: "Les passages récupérés ne suffisent pas à étayer une réponse complète."
+  invalid_citations: "Les références générées ne peuvent pas être reliées de façon fiable aux sources récupérées."
+  truncated_response: "La réponse a été interrompue par la limite de génération et n’est pas affichée comme réponse juridique."
+  generation_error: "La génération n’a pas abouti; aucune réponse juridique n’est disponible."
